@@ -1,5 +1,5 @@
-import os
 import json
+import os
 from pathlib import Path
 
 language = os.getenv("FH_LANG", os.getenv("LANG", "en"))[:2]

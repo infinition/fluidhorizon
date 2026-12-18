@@ -1,6 +1,7 @@
 """SO-101 follower. Observations contain only images. Positions are in SI units."""
 
 from pathlib import Path
+
 import gymnasium as gym
 import mujoco as mj
 import numpy as np

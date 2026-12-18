@@ -1,11 +1,11 @@
 """Fetch the original follower model and verify its pinned mesh set."""
 
-from concurrent.futures import ThreadPoolExecutor
-from hashlib import sha256
-from pathlib import Path
 import json
 import subprocess
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from pathlib import Path
 
 REV = "141aea7bcac2744d92998e30268c413202a56f96"
 BASE = f"https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/{REV}/Simulation/SO101/"

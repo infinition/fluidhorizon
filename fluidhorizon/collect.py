@@ -2,8 +2,10 @@
 
 import argparse
 import os
+
 import numpy as np
-from .env import Arm, ROOT, SCALE, pose
+
+from .env import ROOT, SCALE, Arm, pose
 from .i18n import tr
 
 DATA = ROOT / "work/data"

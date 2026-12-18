@@ -1,6 +1,8 @@
 import json
+
 import numpy as np
-from fluidhorizon.env import Arm, ROOT, SCALE
+
+from fluidhorizon.env import ROOT, SCALE, Arm
 
 
 def test_locales():

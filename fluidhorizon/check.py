@@ -1,10 +1,12 @@
 import json
 from time import perf_counter
-import numpy as np
-from PIL import Image
-import torch
+
 import mujoco
-from .env import Arm, ROOT, SCALE
+import numpy as np
+import torch
+from PIL import Image
+
+from .env import ROOT, SCALE, Arm
 
 
 def main():
