@@ -106,8 +106,10 @@ def evaluate(path, device):
         jump = model.macro(s, a)
         composed = model.macro(model.macro(s, a[:, :5]), a[:, 5:])
         goal = model.coarse(future)
+
         def err(v):
             return (v - goal).square().flatten(1).mean(1)
+
         defect = (composed - jump).square().flatten(1).mean(1)
         out["coarse10"] = dict(
             direct=float(err(jump).mean()),

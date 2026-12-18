@@ -166,7 +166,7 @@ class World(nn.Module):
         k = embed(commands.flatten(1))[:, :, None, None].expand(-1, -1, 2, 2)
         return s + self.jump(torch.cat((s, k), 1).movedim(1, -1)).movedim(-1, 1)
 
-    def loss(self, rgb, a, teacher=None):
+    def loss(self, rgb, a, teacher=None, motion=0.0):
         b, t = a.shape[:2]
         frames = rgb.flatten(0, 1)
         z, h = self.enc(frames)
@@ -197,4 +197,20 @@ class World(nn.Module):
         if t == 10:
             direct = self.macro(self.coarse(z[:, 0]), a)
             coarse = 0.5 * (coarse + F.mse_loss(direct, self.coarse(target[:, -1])))
+        if motion:
+            # Remove time-invariant scenery and match *changes* across episodes.
+            # The diagonal identifies which movement belongs to each prediction.
+            y = target[:, -1] - target[:, 0]
+            idx = torch.arange(b, device=z.device)
+
+            def match(x, ref):
+                scores = F.normalize(x.flatten(1)) @ F.normalize(ref.flatten(1)).T
+                return F.cross_entropy(scores / 0.12, idx)
+
+            change = pred[:, -1] - z[:, 0]
+            aux = match(change, y)
+            aux = aux + match(s - self.coarse(z[:, 0]), self.coarse(y))
+            if t == 10:
+                aux = aux + match(direct - self.coarse(z[:, 0]), self.coarse(y))
+            main = main + motion * aux / (2 + int(t == 10))
         return main + 0.12 * deep + 0.25 * inv + 0.5 * coarse + 0.1 * reg
