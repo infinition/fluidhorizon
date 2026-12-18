@@ -62,8 +62,8 @@ def evaluate(path, device):
     torch.set_num_threads(4)
     model, meta = load(path, device)
     rng = np.random.default_rng(591)
-    train = list(windows("train", meta["episodes"], 10, True))
-    test = list(windows("test", meta["episodes"], 10, True))
+    train = list(windows("train", meta["episodes"], 10, True, meta.get("offset", 0)))
+    test = list(windows("test", meta["episodes"], 10, True, meta.get("offset", 0)))
     features, labels = [], []
     with torch.no_grad():
         for _ in range(10):

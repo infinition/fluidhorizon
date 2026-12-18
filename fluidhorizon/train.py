@@ -12,8 +12,8 @@ from .i18n import tr
 from .models import VARIANTS, World
 
 
-def windows(split, episodes, length, include_state=False):
-    for i in range(episodes):
+def windows(split, episodes, length, include_state=False, offset=0):
+    for i in range(offset, offset + episodes):
         if (i % 11 in (3, 7)) != (split == "test"):
             continue
         with np.load(DATA / f"{i:06}.npz") as f:
@@ -42,6 +42,10 @@ def train(args, data, kind):
     rng = np.random.default_rng(args.seed)
     device = args.device
     model = World(kind).to(device)
+    if args.init:
+        model.load_state_dict(
+            torch.load(args.init, map_location="cpu", weights_only=True)["weights"]
+        )
     teacher = copy.deepcopy(model.enc).requires_grad_(False) if kind == "v1" else None
     opt = torch.optim.AdamW(model.parameters(), lr=3e-4)
     name = ROOT / "work" / f"{args.run}-{kind}"
@@ -88,6 +92,8 @@ if __name__ == "__main__":
     p.add_argument("--models", nargs="+", choices=VARIANTS, default=list(VARIANTS))
     p.add_argument("--episodes", type=int, default=1080)
     p.add_argument("--motion", type=float, default=0.0)
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--init")
     p.add_argument("--steps", type=int, default=1000)
     p.add_argument("--batch", type=int, default=24)
     p.add_argument("--horizon", type=int, choices=[5, 10], default=10)
@@ -95,6 +101,6 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--run", default="pilot")
     args = p.parse_args()
-    data = list(windows("train", args.episodes, args.horizon))
+    data = list(windows("train", args.episodes, args.horizon, offset=args.offset))
     for kind in args.models:
         train(args, data, kind)
