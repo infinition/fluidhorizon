@@ -49,6 +49,9 @@ def main():
         "options",
         [r for p in sorted(w.glob("options-*/options.json")) for r in read(p)],
     )
+    table("reflex", read(w / "reflex.json")["rows"])
+    table("settle", read(w / "settle.json"))
+    table("crossed", read(w / "crossed.json"))
     table("mirror", read(w / "mirror.json"))
     table("change", read(w / "change/change.json"))
     table("shortcut", read(w / "shortcut.json"))

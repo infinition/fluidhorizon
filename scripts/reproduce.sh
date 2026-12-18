@@ -30,4 +30,7 @@ opts=(--rounds 2 --limit 60)
 "$py" -m fluidhorizon.options work/cube-pde.pt work/motion-pde.pt
 "$py" -m fluidhorizon.mirror work/cube-pde.pt
 "$py" -m fluidhorizon.change work/cube-pde.pt
+"$py" -m fluidhorizon.reflex work/cube-pde.pt
+"$py" -m fluidhorizon.settle
+"$py" -m fluidhorizon.crossed
 "$py" scripts/report.py

@@ -155,14 +155,19 @@ def video(env, seed, label, actions, path, speed):
             draw.rectangle(
                 (794, 650, 794 + 258 * i / len(actions), 656), fill="#5de3c2"
             )
-            if i == len(actions):
+            if i == len(actions) or info["success"]:
                 line(
                     684,
                     tr("success" if info["success"] else "failure"),
                     0,
                     "#5de3c2" if info["success"] else "#ff7885",
                 )
-            proc.stdin.write(page.tobytes() * (18 if i in (0, len(actions)) else 1))
+            proc.stdin.write(
+                page.tobytes()
+                * (18 if info["success"] or i in (0, len(actions)) else 1)
+            )
+            if info["success"]:
+                break
         proc.stdin.close()
         if proc.wait():
             raise subprocess.CalledProcessError(proc.returncode, cmd)
@@ -183,6 +188,7 @@ def main():
     p.add_argument("--video", type=Path)
     p.add_argument("--speed", type=float, default=1.0)
     p.add_argument("--once", action="store_true")
+    p.add_argument("--hold", type=int, default=0)
     args = p.parse_args()
     task, seed, label = args.task, args.seed, tr("scripted")
     factory = None
@@ -207,6 +213,8 @@ def main():
                 str(f["label"]),
                 f["a"],
             )
+        if args.hold:
+            actions = np.pad(actions, ((0, args.hold), (0, 0)))
     label = strings.get(label, label)
     env = scene(task, 768 if args.video else 64, 200)
     try:
