@@ -1,0 +1,3987 @@
+{
+  "pilot-full": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit",
+        "full",
+        "v1"
+      ],
+      "episodes": 1080,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "pilot",
+      "kind": "full",
+      "params": 2431848,
+      "loss": 0.33503252267837524,
+      "seconds": 39.482394874998135
+    },
+    "n": 196,
+    "action_grad": 0.0001445528178010136,
+    "initial": {
+      "linear": {
+        "joints": 0.4816,
+        "tip": 0.8885,
+        "tip_mm": 32.63,
+        "target": 0.8716,
+        "target_mm": 44.52
+      },
+      "mlp": {
+        "joints": 0.5039,
+        "tip": 0.8461,
+        "tip_mm": 41.96,
+        "target": 0.6779,
+        "target_mm": 69.79
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": -1.0278,
+          "tip": 0.0655,
+          "tip_mm": 124.54,
+          "target": -0.1086,
+          "target_mm": 137.3
+        },
+        "mlp": {
+          "joints": 0.2371,
+          "tip": 0.5008,
+          "tip_mm": 87.1,
+          "target": -0.4266,
+          "target_mm": 154.46
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.4589,
+          "tip": 0.8616,
+          "tip_mm": 39.35,
+          "target": 0.8716,
+          "target_mm": 44.52
+        },
+        "mlp": {
+          "joints": 0.4787,
+          "tip": 0.8126,
+          "tip_mm": 48.35,
+          "target": 0.6779,
+          "target_mm": 69.79
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4661,
+          "tip": 0.8853,
+          "tip_mm": 32.89,
+          "target": 0.8687,
+          "target_mm": 44.71
+        },
+        "mlp": {
+          "joints": 0.4931,
+          "tip": 0.8508,
+          "tip_mm": 41.96,
+          "target": 0.6624,
+          "target_mm": 72.8
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -1.0073,
+          "tip": 0.0664,
+          "tip_mm": 124.8,
+          "target": -0.0979,
+          "target_mm": 136.59
+        },
+        "mlp": {
+          "joints": 0.2365,
+          "tip": 0.5015,
+          "tip_mm": 87.05,
+          "target": -0.4168,
+          "target_mm": 154.23
+        }
+      },
+      "latent_std": 0.011405222117900848,
+      "paired_win": 0.4693877696990967
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": -0.8585,
+          "tip": -0.2994,
+          "tip_mm": 144.75,
+          "target": -1.3821,
+          "target_mm": 189.26
+        },
+        "mlp": {
+          "joints": 0.0914,
+          "tip": 0.2385,
+          "tip_mm": 108.24,
+          "target": -0.2814,
+          "target_mm": 153.64
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2682,
+          "tip": 0.5295,
+          "tip_mm": 83.99,
+          "target": 0.8716,
+          "target_mm": 44.52
+        },
+        "mlp": {
+          "joints": 0.3014,
+          "tip": 0.4595,
+          "tip_mm": 91.01,
+          "target": 0.6779,
+          "target_mm": 69.79
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4971,
+          "tip": 0.8874,
+          "tip_mm": 32.77,
+          "target": 0.8351,
+          "target_mm": 51.25
+        },
+        "mlp": {
+          "joints": 0.487,
+          "tip": 0.838,
+          "tip_mm": 43.35,
+          "target": 0.6129,
+          "target_mm": 77.8
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.8662,
+          "tip": -0.2282,
+          "tip_mm": 144.42,
+          "target": -1.4296,
+          "target_mm": 190.46
+        },
+        "mlp": {
+          "joints": 0.0939,
+          "tip": 0.2557,
+          "tip_mm": 107.84,
+          "target": -0.3052,
+          "target_mm": 155.53
+        }
+      },
+      "latent_std": 0.00825424026697874,
+      "paired_win": 0.5510203838348389
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": -1.833,
+          "tip": -0.9183,
+          "tip_mm": 173.58,
+          "target": -5.7614,
+          "target_mm": 328.6
+        },
+        "mlp": {
+          "joints": -0.0535,
+          "tip": 0.115,
+          "tip_mm": 129.39,
+          "target": -0.7903,
+          "target_mm": 170.08
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.0112,
+          "tip": -0.0439,
+          "tip_mm": 135.28,
+          "target": 0.8716,
+          "target_mm": 44.52
+        },
+        "mlp": {
+          "joints": 0.0303,
+          "tip": -0.1331,
+          "tip_mm": 142.21,
+          "target": 0.6779,
+          "target_mm": 69.79
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.5094,
+          "tip": 0.9048,
+          "tip_mm": 32.37,
+          "target": 0.7935,
+          "target_mm": 56.02
+        },
+        "mlp": {
+          "joints": 0.495,
+          "tip": 0.856,
+          "tip_mm": 43.32,
+          "target": 0.4882,
+          "target_mm": 89.66
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -1.4888,
+          "tip": -0.5961,
+          "tip_mm": 170.66,
+          "target": -5.4934,
+          "target_mm": 321.82
+        },
+        "mlp": {
+          "joints": -0.0707,
+          "tip": 0.0847,
+          "tip_mm": 131.3,
+          "target": -0.834,
+          "target_mm": 176.96
+        }
+      },
+      "latent_std": 0.010284638963639736,
+      "paired_win": 0.5612244606018066
+    },
+    "coarse10": {
+      "direct": 0.0002542088332120329,
+      "composed": 0.0002789926074910909,
+      "copy": 0.0003507994406390935,
+      "disagreement_error_r": -0.11378166729805494
+    }
+  },
+  "pilot-nodiff": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit",
+        "full",
+        "v1"
+      ],
+      "episodes": 1080,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "pilot",
+      "kind": "nodiff",
+      "params": 2429734,
+      "loss": 0.22440433502197266,
+      "seconds": 26.12895404100709
+    },
+    "n": 196,
+    "action_grad": 0.00033979740692302585,
+    "initial": {
+      "linear": {
+        "joints": 0.4749,
+        "tip": 0.7563,
+        "tip_mm": 52.34,
+        "target": 0.3254,
+        "target_mm": 104.77
+      },
+      "mlp": {
+        "joints": 0.35,
+        "tip": 0.5817,
+        "tip_mm": 67.6,
+        "target": 0.1265,
+        "target_mm": 117.48
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.4523,
+          "tip": 0.7283,
+          "tip_mm": 56.13,
+          "target": 0.3128,
+          "target_mm": 106.93
+        },
+        "mlp": {
+          "joints": 0.3251,
+          "tip": 0.5518,
+          "tip_mm": 70.67,
+          "target": 0.1261,
+          "target_mm": 117.55
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.4507,
+          "tip": 0.7271,
+          "tip_mm": 57.33,
+          "target": 0.3254,
+          "target_mm": 104.77
+        },
+        "mlp": {
+          "joints": 0.3231,
+          "tip": 0.5491,
+          "tip_mm": 71.32,
+          "target": 0.1265,
+          "target_mm": 117.48
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4741,
+          "tip": 0.756,
+          "tip_mm": 51.08,
+          "target": 0.2986,
+          "target_mm": 107.73
+        },
+        "mlp": {
+          "joints": 0.3496,
+          "tip": 0.581,
+          "tip_mm": 65.94,
+          "target": 0.0915,
+          "target_mm": 120.0
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.4483,
+          "tip": 0.7252,
+          "tip_mm": 57.47,
+          "target": 0.3299,
+          "target_mm": 104.67
+        },
+        "mlp": {
+          "joints": 0.3211,
+          "tip": 0.5487,
+          "tip_mm": 71.62,
+          "target": 0.1305,
+          "target_mm": 117.29
+        }
+      },
+      "latent_std": 0.37217655777931213,
+      "paired_win": 0.5765306353569031
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.3155,
+          "tip": 0.5114,
+          "tip_mm": 83.23,
+          "target": 0.2094,
+          "target_mm": 116.95
+        },
+        "mlp": {
+          "joints": 0.1784,
+          "tip": 0.3057,
+          "tip_mm": 99.66,
+          "target": 0.1196,
+          "target_mm": 118.9
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2754,
+          "tip": 0.4308,
+          "tip_mm": 92.78,
+          "target": 0.3254,
+          "target_mm": 104.77
+        },
+        "mlp": {
+          "joints": 0.1494,
+          "tip": 0.2602,
+          "tip_mm": 105.14,
+          "target": 0.1265,
+          "target_mm": 117.48
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4498,
+          "tip": 0.7327,
+          "tip_mm": 53.91,
+          "target": 0.0899,
+          "target_mm": 126.47
+        },
+        "mlp": {
+          "joints": 0.3408,
+          "tip": 0.5832,
+          "tip_mm": 66.45,
+          "target": -0.1311,
+          "target_mm": 135.53
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2296,
+          "tip": 0.3793,
+          "tip_mm": 97.48,
+          "target": 0.2886,
+          "target_mm": 107.67
+        },
+        "mlp": {
+          "joints": 0.1188,
+          "tip": 0.239,
+          "tip_mm": 107.46,
+          "target": 0.1368,
+          "target_mm": 117.08
+        }
+      },
+      "latent_std": 0.3708873987197876,
+      "paired_win": 0.6836734414100647
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.1521,
+          "tip": 0.1883,
+          "tip_mm": 118.22,
+          "target": -0.0857,
+          "target_mm": 135.75
+        },
+        "mlp": {
+          "joints": 0.0032,
+          "tip": -0.0555,
+          "tip_mm": 133.9,
+          "target": 0.0879,
+          "target_mm": 123.73
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0184,
+          "tip": -0.0953,
+          "tip_mm": 139.79,
+          "target": 0.3254,
+          "target_mm": 104.77
+        },
+        "mlp": {
+          "joints": -0.086,
+          "tip": -0.2427,
+          "tip_mm": 147.73,
+          "target": 0.1265,
+          "target_mm": 117.48
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4351,
+          "tip": 0.7386,
+          "tip_mm": 54.39,
+          "target": -0.2073,
+          "target_mm": 147.4
+        },
+        "mlp": {
+          "joints": 0.3405,
+          "tip": 0.6182,
+          "tip_mm": 64.95,
+          "target": -0.4761,
+          "target_mm": 157.13
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.0927,
+          "tip": -0.2248,
+          "tip_mm": 146.87,
+          "target": 0.1672,
+          "target_mm": 115.21
+        },
+        "mlp": {
+          "joints": -0.1394,
+          "tip": -0.2525,
+          "tip_mm": 148.17,
+          "target": 0.1428,
+          "target_mm": 117.37
+        }
+      },
+      "latent_std": 0.36986157298088074,
+      "paired_win": 0.7653061151504517
+    },
+    "coarse10": {
+      "direct": 0.001554095302708447,
+      "composed": 0.0015965983038768172,
+      "copy": 0.001970612211152911,
+      "disagreement_error_r": -0.0646880525988759
+    }
+  },
+  "pilot-pde": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit",
+        "full",
+        "v1"
+      ],
+      "episodes": 1080,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "pilot",
+      "kind": "pde",
+      "params": 2429734,
+      "loss": 0.22992508113384247,
+      "seconds": 29.99232370899699
+    },
+    "n": 196,
+    "action_grad": 4.476552931009792e-05,
+    "initial": {
+      "linear": {
+        "joints": 0.4935,
+        "tip": 0.7692,
+        "tip_mm": 49.22,
+        "target": 0.3399,
+        "target_mm": 103.82
+      },
+      "mlp": {
+        "joints": 0.3992,
+        "tip": 0.6975,
+        "tip_mm": 59.22,
+        "target": 0.1417,
+        "target_mm": 116.95
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.4696,
+          "tip": 0.74,
+          "tip_mm": 54.66,
+          "target": 0.3384,
+          "target_mm": 104.09
+        },
+        "mlp": {
+          "joints": 0.3832,
+          "tip": 0.6724,
+          "tip_mm": 62.29,
+          "target": 0.1408,
+          "target_mm": 117.11
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.4687,
+          "tip": 0.7391,
+          "tip_mm": 55.02,
+          "target": 0.3399,
+          "target_mm": 103.82
+        },
+        "mlp": {
+          "joints": 0.3818,
+          "tip": 0.6706,
+          "tip_mm": 62.65,
+          "target": 0.1417,
+          "target_mm": 116.95
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.488,
+          "tip": 0.7682,
+          "tip_mm": 48.4,
+          "target": 0.3039,
+          "target_mm": 106.89
+        },
+        "mlp": {
+          "joints": 0.3989,
+          "tip": 0.6963,
+          "tip_mm": 57.87,
+          "target": 0.0961,
+          "target_mm": 120.26
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.469,
+          "tip": 0.7396,
+          "tip_mm": 54.84,
+          "target": 0.3394,
+          "target_mm": 103.97
+        },
+        "mlp": {
+          "joints": 0.3828,
+          "tip": 0.6727,
+          "tip_mm": 62.38,
+          "target": 0.1433,
+          "target_mm": 116.9
+        }
+      },
+      "latent_std": 0.37204495072364807,
+      "paired_win": 0.6326530575752258
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.3081,
+          "tip": 0.457,
+          "tip_mm": 89.94,
+          "target": 0.333,
+          "target_mm": 105.1
+        },
+        "mlp": {
+          "joints": 0.2531,
+          "tip": 0.4053,
+          "tip_mm": 93.89,
+          "target": 0.1389,
+          "target_mm": 117.5
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2921,
+          "tip": 0.4283,
+          "tip_mm": 92.58,
+          "target": 0.3399,
+          "target_mm": 103.82
+        },
+        "mlp": {
+          "joints": 0.2407,
+          "tip": 0.381,
+          "tip_mm": 96.2,
+          "target": 0.1417,
+          "target_mm": 116.95
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4595,
+          "tip": 0.7546,
+          "tip_mm": 51.16,
+          "target": 0.1285,
+          "target_mm": 122.94
+        },
+        "mlp": {
+          "joints": 0.3847,
+          "tip": 0.6826,
+          "tip_mm": 59.76,
+          "target": -0.1107,
+          "target_mm": 134.69
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2936,
+          "tip": 0.4276,
+          "tip_mm": 92.61,
+          "target": 0.3365,
+          "target_mm": 104.64
+        },
+        "mlp": {
+          "joints": 0.2438,
+          "tip": 0.3913,
+          "tip_mm": 95.3,
+          "target": 0.1483,
+          "target_mm": 116.69
+        }
+      },
+      "latent_std": 0.3714430034160614,
+      "paired_win": 0.6836734414100647
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.074,
+          "tip": -0.0105,
+          "tip_mm": 135.03,
+          "target": 0.323,
+          "target_mm": 106.56
+        },
+        "mlp": {
+          "joints": 0.0321,
+          "tip": -0.0676,
+          "tip_mm": 138.07,
+          "target": 0.1371,
+          "target_mm": 118.07
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0224,
+          "tip": -0.1135,
+          "tip_mm": 141.68,
+          "target": 0.3399,
+          "target_mm": 103.82
+        },
+        "mlp": {
+          "joints": -0.0035,
+          "tip": -0.1434,
+          "tip_mm": 142.79,
+          "target": 0.1417,
+          "target_mm": 116.95
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4388,
+          "tip": 0.7602,
+          "tip_mm": 51.38,
+          "target": -0.1748,
+          "target_mm": 144.09
+        },
+        "mlp": {
+          "joints": 0.3906,
+          "tip": 0.699,
+          "tip_mm": 59.38,
+          "target": -0.4182,
+          "target_mm": 153.88
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.0314,
+          "tip": -0.113,
+          "tip_mm": 141.33,
+          "target": 0.3318,
+          "target_mm": 105.54
+        },
+        "mlp": {
+          "joints": 0.0057,
+          "tip": -0.1215,
+          "tip_mm": 141.49,
+          "target": 0.1566,
+          "target_mm": 116.38
+        }
+      },
+      "latent_std": 0.37078166007995605,
+      "paired_win": 0.6836734414100647
+    },
+    "coarse10": {
+      "direct": 0.0010311014484614134,
+      "composed": 0.0010710387723520398,
+      "copy": 0.0011545589659363031,
+      "disagreement_error_r": -0.04642041165751329
+    }
+  },
+  "pilot-v1": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit",
+        "full",
+        "v1"
+      ],
+      "episodes": 1080,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "pilot",
+      "kind": "v1",
+      "params": 2431848,
+      "loss": 0.10415530204772949,
+      "seconds": 77.85955266699602
+    },
+    "n": 196,
+    "action_grad": 0.00026729446835815907,
+    "initial": {
+      "linear": {
+        "joints": 0.5217,
+        "tip": 0.8993,
+        "tip_mm": 32.04,
+        "target": 0.9697,
+        "target_mm": 22.32
+      },
+      "mlp": {
+        "joints": 0.51,
+        "tip": 0.8572,
+        "tip_mm": 39.56,
+        "target": 0.94,
+        "target_mm": 32.33
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.4863,
+          "tip": 0.8705,
+          "tip_mm": 39.61,
+          "target": 0.9686,
+          "target_mm": 22.69
+        },
+        "mlp": {
+          "joints": 0.4885,
+          "tip": 0.8311,
+          "tip_mm": 45.18,
+          "target": 0.9395,
+          "target_mm": 32.22
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.4996,
+          "tip": 0.8704,
+          "tip_mm": 39.81,
+          "target": 0.9697,
+          "target_mm": 22.32
+        },
+        "mlp": {
+          "joints": 0.4838,
+          "tip": 0.8252,
+          "tip_mm": 46.38,
+          "target": 0.94,
+          "target_mm": 32.33
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.5044,
+          "tip": 0.894,
+          "tip_mm": 32.76,
+          "target": 0.97,
+          "target_mm": 22.38
+        },
+        "mlp": {
+          "joints": 0.5031,
+          "tip": 0.8566,
+          "tip_mm": 40.1,
+          "target": 0.9414,
+          "target_mm": 31.91
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.485,
+          "tip": 0.8646,
+          "tip_mm": 41.15,
+          "target": 0.9681,
+          "target_mm": 22.91
+        },
+        "mlp": {
+          "joints": 0.4872,
+          "tip": 0.8286,
+          "tip_mm": 45.73,
+          "target": 0.9394,
+          "target_mm": 32.28
+        }
+      },
+      "latent_std": 0.18861635029315948,
+      "paired_win": 0.6734693646430969
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.2415,
+          "tip": 0.6147,
+          "tip_mm": 77.56,
+          "target": 0.9571,
+          "target_mm": 27.2
+        },
+        "mlp": {
+          "joints": 0.3138,
+          "tip": 0.5612,
+          "tip_mm": 81.95,
+          "target": 0.9301,
+          "target_mm": 33.7
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.3126,
+          "tip": 0.5397,
+          "tip_mm": 83.79,
+          "target": 0.9697,
+          "target_mm": 22.32
+        },
+        "mlp": {
+          "joints": 0.2958,
+          "tip": 0.4906,
+          "tip_mm": 88.07,
+          "target": 0.94,
+          "target_mm": 32.33
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.484,
+          "tip": 0.8893,
+          "tip_mm": 32.49,
+          "target": 0.9707,
+          "target_mm": 22.05
+        },
+        "mlp": {
+          "joints": 0.4765,
+          "tip": 0.8391,
+          "tip_mm": 42.3,
+          "target": 0.9367,
+          "target_mm": 32.86
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2047,
+          "tip": 0.4834,
+          "tip_mm": 90.03,
+          "target": 0.9569,
+          "target_mm": 27.09
+        },
+        "mlp": {
+          "joints": 0.2862,
+          "tip": 0.518,
+          "tip_mm": 86.03,
+          "target": 0.9314,
+          "target_mm": 33.73
+        }
+      },
+      "latent_std": 0.18292729556560516,
+      "paired_win": 0.7142857313156128
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": -0.169,
+          "tip": 0.219,
+          "tip_mm": 120.23,
+          "target": 0.9182,
+          "target_mm": 38.1
+        },
+        "mlp": {
+          "joints": 0.0533,
+          "tip": 0.1594,
+          "tip_mm": 123.46,
+          "target": 0.9084,
+          "target_mm": 38.04
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0352,
+          "tip": -0.0471,
+          "tip_mm": 136.18,
+          "target": 0.9697,
+          "target_mm": 22.32
+        },
+        "mlp": {
+          "joints": 0.0107,
+          "tip": -0.1058,
+          "tip_mm": 139.92,
+          "target": 0.94,
+          "target_mm": 32.33
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.5165,
+          "tip": 0.9068,
+          "tip_mm": 31.77,
+          "target": 0.9651,
+          "target_mm": 23.54
+        },
+        "mlp": {
+          "joints": 0.4817,
+          "tip": 0.843,
+          "tip_mm": 42.57,
+          "target": 0.9324,
+          "target_mm": 33.51
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.2817,
+          "tip": -0.1682,
+          "tip_mm": 144.48,
+          "target": 0.9231,
+          "target_mm": 36.07
+        },
+        "mlp": {
+          "joints": -0.0194,
+          "tip": 0.0317,
+          "tip_mm": 132.12,
+          "target": 0.9137,
+          "target_mm": 37.15
+        }
+      },
+      "latent_std": 0.17738385498523712,
+      "paired_win": 0.75
+    },
+    "coarse10": {
+      "direct": 0.0066058337688446045,
+      "composed": 0.010205301456153393,
+      "copy": 0.017948899418115616,
+      "disagreement_error_r": 0.0739720628766908
+    }
+  },
+  "pilot-vit": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit",
+        "full",
+        "v1"
+      ],
+      "episodes": 1080,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "pilot",
+      "kind": "vit",
+      "params": 2458406,
+      "loss": 0.19947777688503265,
+      "seconds": 35.299847582995426
+    },
+    "n": 196,
+    "action_grad": 0.00011903931590495631,
+    "initial": {
+      "linear": {
+        "joints": 0.4936,
+        "tip": 0.7695,
+        "tip_mm": 49.16,
+        "target": 0.3605,
+        "target_mm": 102.15
+      },
+      "mlp": {
+        "joints": 0.4357,
+        "tip": 0.6988,
+        "tip_mm": 60.02,
+        "target": 0.2727,
+        "target_mm": 108.09
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.4691,
+          "tip": 0.739,
+          "tip_mm": 54.36,
+          "target": 0.3599,
+          "target_mm": 102.17
+        },
+        "mlp": {
+          "joints": 0.4124,
+          "tip": 0.669,
+          "tip_mm": 63.55,
+          "target": 0.2719,
+          "target_mm": 108.26
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.469,
+          "tip": 0.7389,
+          "tip_mm": 54.69,
+          "target": 0.3605,
+          "target_mm": 102.15
+        },
+        "mlp": {
+          "joints": 0.4118,
+          "tip": 0.6687,
+          "tip_mm": 63.66,
+          "target": 0.2727,
+          "target_mm": 108.09
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4894,
+          "tip": 0.7664,
+          "tip_mm": 48.99,
+          "target": 0.3123,
+          "target_mm": 107.15
+        },
+        "mlp": {
+          "joints": 0.4311,
+          "tip": 0.6907,
+          "tip_mm": 61.22,
+          "target": 0.213,
+          "target_mm": 113.62
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.4689,
+          "tip": 0.7391,
+          "tip_mm": 54.47,
+          "target": 0.3615,
+          "target_mm": 102.0
+        },
+        "mlp": {
+          "joints": 0.4122,
+          "tip": 0.6688,
+          "tip_mm": 63.59,
+          "target": 0.2726,
+          "target_mm": 108.18
+        }
+      },
+      "latent_std": 0.3543597161769867,
+      "paired_win": 0.5918367505073547
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.3014,
+          "tip": 0.4491,
+          "tip_mm": 90.25,
+          "target": 0.3498,
+          "target_mm": 102.71
+        },
+        "mlp": {
+          "joints": 0.2437,
+          "tip": 0.3831,
+          "tip_mm": 95.3,
+          "target": 0.2695,
+          "target_mm": 108.87
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2898,
+          "tip": 0.4312,
+          "tip_mm": 92.24,
+          "target": 0.3605,
+          "target_mm": 102.15
+        },
+        "mlp": {
+          "joints": 0.2345,
+          "tip": 0.3711,
+          "tip_mm": 96.24,
+          "target": 0.2727,
+          "target_mm": 108.09
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4621,
+          "tip": 0.7515,
+          "tip_mm": 50.83,
+          "target": 0.1685,
+          "target_mm": 121.02
+        },
+        "mlp": {
+          "joints": 0.4049,
+          "tip": 0.6526,
+          "tip_mm": 66.24,
+          "target": 0.0451,
+          "target_mm": 128.11
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2939,
+          "tip": 0.4367,
+          "tip_mm": 91.42,
+          "target": 0.3553,
+          "target_mm": 102.08
+        },
+        "mlp": {
+          "joints": 0.2405,
+          "tip": 0.3784,
+          "tip_mm": 95.8,
+          "target": 0.2712,
+          "target_mm": 108.55
+        }
+      },
+      "latent_std": 0.35308003425598145,
+      "paired_win": 0.6428571343421936
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.0589,
+          "tip": -0.0396,
+          "tip_mm": 136.02,
+          "target": 0.3165,
+          "target_mm": 104.74
+        },
+        "mlp": {
+          "joints": 0.0104,
+          "tip": -0.1323,
+          "tip_mm": 142.11,
+          "target": 0.2635,
+          "target_mm": 109.77
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0242,
+          "tip": -0.1063,
+          "tip_mm": 140.88,
+          "target": 0.3605,
+          "target_mm": 102.15
+        },
+        "mlp": {
+          "joints": -0.0169,
+          "tip": -0.1742,
+          "tip_mm": 144.72,
+          "target": 0.2727,
+          "target_mm": 108.09
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4456,
+          "tip": 0.7607,
+          "tip_mm": 51.71,
+          "target": -0.1652,
+          "target_mm": 143.63
+        },
+        "mlp": {
+          "joints": 0.3927,
+          "tip": 0.6891,
+          "tip_mm": 63.47,
+          "target": -0.3278,
+          "target_mm": 151.89
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.041,
+          "tip": -0.084,
+          "tip_mm": 138.92,
+          "target": 0.3288,
+          "target_mm": 103.46
+        },
+        "mlp": {
+          "joints": 0.001,
+          "tip": -0.1471,
+          "tip_mm": 143.08,
+          "target": 0.2691,
+          "target_mm": 109.0
+        }
+      },
+      "latent_std": 0.35219240188598633,
+      "paired_win": 0.6581632494926453
+    },
+    "coarse10": {
+      "direct": 0.0013810857199132442,
+      "composed": 0.0014415422920137644,
+      "copy": 0.0015564607456326485,
+      "disagreement_error_r": -0.012312464363620327
+    }
+  },
+  "pilot29-pde": {
+    "meta": {
+      "models": [
+        "pde"
+      ],
+      "episodes": 1080,
+      "motion": 0.0,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 29,
+      "run": "pilot29",
+      "kind": "pde",
+      "params": 2429734,
+      "loss": 0.16060185432434082,
+      "seconds": 46.343944791995455
+    },
+    "n": 196,
+    "action_grad": 0.001372631057165563,
+    "initial": {
+      "linear": {
+        "joints": 0.4747,
+        "tip": 0.7745,
+        "tip_mm": 51.6,
+        "target": 0.8874,
+        "target_mm": 40.24
+      },
+      "mlp": {
+        "joints": 0.3893,
+        "tip": 0.6548,
+        "tip_mm": 68.37,
+        "target": 0.8251,
+        "target_mm": 49.8
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.4552,
+          "tip": 0.745,
+          "tip_mm": 55.39,
+          "target": 0.882,
+          "target_mm": 41.11
+        },
+        "mlp": {
+          "joints": 0.3727,
+          "tip": 0.6278,
+          "tip_mm": 70.56,
+          "target": 0.8147,
+          "target_mm": 51.2
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.4532,
+          "tip": 0.7429,
+          "tip_mm": 56.7,
+          "target": 0.8874,
+          "target_mm": 40.24
+        },
+        "mlp": {
+          "joints": 0.3666,
+          "tip": 0.6097,
+          "tip_mm": 73.55,
+          "target": 0.8251,
+          "target_mm": 49.8
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4752,
+          "tip": 0.7579,
+          "tip_mm": 51.7,
+          "target": 0.8797,
+          "target_mm": 41.08
+        },
+        "mlp": {
+          "joints": 0.3929,
+          "tip": 0.6417,
+          "tip_mm": 67.03,
+          "target": 0.8215,
+          "target_mm": 50.32
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.4497,
+          "tip": 0.7307,
+          "tip_mm": 58.43,
+          "target": 0.8857,
+          "target_mm": 40.54
+        },
+        "mlp": {
+          "joints": 0.3643,
+          "tip": 0.5994,
+          "tip_mm": 74.93,
+          "target": 0.8223,
+          "target_mm": 50.3
+        }
+      },
+      "latent_std": 0.4961918294429779,
+      "paired_win": 0.6530612111091614
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.3288,
+          "tip": 0.5636,
+          "tip_mm": 80.01,
+          "target": 0.8474,
+          "target_mm": 46.63
+        },
+        "mlp": {
+          "joints": 0.2763,
+          "tip": 0.504,
+          "tip_mm": 84.36,
+          "target": 0.7631,
+          "target_mm": 57.78
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2877,
+          "tip": 0.4387,
+          "tip_mm": 92.78,
+          "target": 0.8874,
+          "target_mm": 40.24
+        },
+        "mlp": {
+          "joints": 0.2034,
+          "tip": 0.2805,
+          "tip_mm": 105.58,
+          "target": 0.8251,
+          "target_mm": 49.8
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4524,
+          "tip": 0.7559,
+          "tip_mm": 51.99,
+          "target": 0.8648,
+          "target_mm": 42.6
+        },
+        "mlp": {
+          "joints": 0.3535,
+          "tip": 0.6295,
+          "tip_mm": 67.91,
+          "target": 0.8011,
+          "target_mm": 52.53
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.1469,
+          "tip": 0.2259,
+          "tip_mm": 109.79,
+          "target": 0.8485,
+          "target_mm": 46.76
+        },
+        "mlp": {
+          "joints": 0.1107,
+          "tip": 0.1178,
+          "tip_mm": 116.51,
+          "target": 0.7887,
+          "target_mm": 54.31
+        }
+      },
+      "latent_std": 0.4827834367752075,
+      "paired_win": 0.7091836929321289
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.1667,
+          "tip": 0.2882,
+          "tip_mm": 111.13,
+          "target": 0.798,
+          "target_mm": 55.53
+        },
+        "mlp": {
+          "joints": 0.1788,
+          "tip": 0.3491,
+          "tip_mm": 105.34,
+          "target": 0.6995,
+          "target_mm": 65.73
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0334,
+          "tip": -0.0893,
+          "tip_mm": 139.26,
+          "target": 0.8874,
+          "target_mm": 40.24
+        },
+        "mlp": {
+          "joints": -0.0435,
+          "tip": -0.2616,
+          "tip_mm": 149.96,
+          "target": 0.8251,
+          "target_mm": 49.8
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4274,
+          "tip": 0.7465,
+          "tip_mm": 54.38,
+          "target": 0.8094,
+          "target_mm": 48.18
+        },
+        "mlp": {
+          "joints": 0.3335,
+          "tip": 0.6404,
+          "tip_mm": 70.09,
+          "target": 0.7487,
+          "target_mm": 57.97
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.3911,
+          "tip": -0.6046,
+          "tip_mm": 167.98,
+          "target": 0.7771,
+          "target_mm": 56.95
+        },
+        "mlp": {
+          "joints": -0.2974,
+          "tip": -0.6523,
+          "tip_mm": 169.18,
+          "target": 0.7577,
+          "target_mm": 58.08
+        }
+      },
+      "latent_std": 0.4688216745853424,
+      "paired_win": 0.7755101919174194
+    },
+    "coarse10": {
+      "direct": 0.009578355588018894,
+      "composed": 0.01013938058167696,
+      "copy": 0.02463354356586933,
+      "disagreement_error_r": -0.03736024923748342
+    }
+  },
+  "pilot43-pde": {
+    "meta": {
+      "models": [
+        "pde"
+      ],
+      "episodes": 1080,
+      "motion": 0.0,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 43,
+      "run": "pilot43",
+      "kind": "pde",
+      "params": 2429734,
+      "loss": 0.27067992091178894,
+      "seconds": 55.14794966598856
+    },
+    "n": 196,
+    "action_grad": 4.551170059130527e-05,
+    "initial": {
+      "linear": {
+        "joints": 0.4659,
+        "tip": 0.7227,
+        "tip_mm": 54.4,
+        "target": 0.3517,
+        "target_mm": 102.86
+      },
+      "mlp": {
+        "joints": 0.4145,
+        "tip": 0.6129,
+        "tip_mm": 67.83,
+        "target": 0.1805,
+        "target_mm": 116.51
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.4403,
+          "tip": 0.6864,
+          "tip_mm": 59.79,
+          "target": 0.3486,
+          "target_mm": 103.31
+        },
+        "mlp": {
+          "joints": 0.3902,
+          "tip": 0.5823,
+          "tip_mm": 71.48,
+          "target": 0.1803,
+          "target_mm": 116.72
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.4401,
+          "tip": 0.6897,
+          "tip_mm": 59.64,
+          "target": 0.3517,
+          "target_mm": 102.86
+        },
+        "mlp": {
+          "joints": 0.389,
+          "tip": 0.5814,
+          "tip_mm": 71.69,
+          "target": 0.1805,
+          "target_mm": 116.51
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4608,
+          "tip": 0.7228,
+          "tip_mm": 53.4,
+          "target": 0.3071,
+          "target_mm": 106.89
+        },
+        "mlp": {
+          "joints": 0.4073,
+          "tip": 0.6175,
+          "tip_mm": 66.18,
+          "target": 0.1456,
+          "target_mm": 119.96
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.4396,
+          "tip": 0.6848,
+          "tip_mm": 60.03,
+          "target": 0.3519,
+          "target_mm": 102.95
+        },
+        "mlp": {
+          "joints": 0.3892,
+          "tip": 0.5812,
+          "tip_mm": 71.62,
+          "target": 0.183,
+          "target_mm": 116.46
+        }
+      },
+      "latent_std": 0.4000018537044525,
+      "paired_win": 0.5765306353569031
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.2696,
+          "tip": 0.3946,
+          "tip_mm": 95.84,
+          "target": 0.3388,
+          "target_mm": 104.92
+        },
+        "mlp": {
+          "joints": 0.235,
+          "tip": 0.3298,
+          "tip_mm": 99.6,
+          "target": 0.1818,
+          "target_mm": 117.42
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2561,
+          "tip": 0.3941,
+          "tip_mm": 95.96,
+          "target": 0.3517,
+          "target_mm": 102.86
+        },
+        "mlp": {
+          "joints": 0.2183,
+          "tip": 0.3071,
+          "tip_mm": 101.5,
+          "target": 0.1805,
+          "target_mm": 116.51
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4401,
+          "tip": 0.7102,
+          "tip_mm": 55.75,
+          "target": 0.1169,
+          "target_mm": 124.54
+        },
+        "mlp": {
+          "joints": 0.3935,
+          "tip": 0.6068,
+          "tip_mm": 67.48,
+          "target": -0.0424,
+          "target_mm": 135.74
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2542,
+          "tip": 0.3613,
+          "tip_mm": 98.56,
+          "target": 0.3465,
+          "target_mm": 103.5
+        },
+        "mlp": {
+          "joints": 0.2195,
+          "tip": 0.3067,
+          "tip_mm": 101.72,
+          "target": 0.1895,
+          "target_mm": 116.31
+        }
+      },
+      "latent_std": 0.39970770478248596,
+      "paired_win": 0.6326530575752258
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.0413,
+          "tip": -0.0689,
+          "tip_mm": 139.81,
+          "target": 0.3098,
+          "target_mm": 108.26
+        },
+        "mlp": {
+          "joints": 0.017,
+          "tip": -0.0687,
+          "tip_mm": 138.09,
+          "target": 0.1771,
+          "target_mm": 118.82
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.0085,
+          "tip": -0.1081,
+          "tip_mm": 141.55,
+          "target": 0.3517,
+          "target_mm": 102.86
+        },
+        "mlp": {
+          "joints": -0.0307,
+          "tip": -0.1379,
+          "tip_mm": 142.34,
+          "target": 0.1805,
+          "target_mm": 116.51
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4241,
+          "tip": 0.7102,
+          "tip_mm": 56.67,
+          "target": -0.1858,
+          "target_mm": 145.97
+        },
+        "mlp": {
+          "joints": 0.3977,
+          "tip": 0.6358,
+          "tip_mm": 64.7,
+          "target": -0.3392,
+          "target_mm": 155.03
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.0078,
+          "tip": -0.1699,
+          "tip_mm": 145.73,
+          "target": 0.3313,
+          "target_mm": 104.62
+        },
+        "mlp": {
+          "joints": -0.0287,
+          "tip": -0.137,
+          "tip_mm": 142.32,
+          "target": 0.1962,
+          "target_mm": 116.14
+        }
+      },
+      "latent_std": 0.3992328643798828,
+      "paired_win": 0.6836734414100647
+    },
+    "coarse10": {
+      "direct": 0.0007466740789823234,
+      "composed": 0.0008284475188702345,
+      "copy": 0.0008334668818861246,
+      "disagreement_error_r": 0.05891764440518971
+    }
+  },
+  "motion-nodiff": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "motion",
+      "kind": "nodiff",
+      "params": 2429734,
+      "loss": 0.44505658745765686,
+      "seconds": 46.80202616700262
+    },
+    "n": 196,
+    "action_grad": 0.00031501552439294755,
+    "initial": {
+      "linear": {
+        "joints": 0.3359,
+        "tip": 0.7866,
+        "tip_mm": 51.84,
+        "target": 0.5741,
+        "target_mm": 79.95
+      },
+      "mlp": {
+        "joints": 0.2902,
+        "tip": 0.7485,
+        "tip_mm": 58.19,
+        "target": 0.4047,
+        "target_mm": 95.44
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.3362,
+          "tip": 0.7229,
+          "tip_mm": 61.85,
+          "target": 0.4718,
+          "target_mm": 92.44
+        },
+        "mlp": {
+          "joints": 0.3774,
+          "tip": 0.7304,
+          "tip_mm": 59.29,
+          "target": 0.4389,
+          "target_mm": 94.6
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.3088,
+          "tip": 0.7583,
+          "tip_mm": 56.06,
+          "target": 0.5741,
+          "target_mm": 79.95
+        },
+        "mlp": {
+          "joints": 0.27,
+          "tip": 0.7185,
+          "tip_mm": 62.27,
+          "target": 0.4047,
+          "target_mm": 95.44
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.272,
+          "tip": 0.7707,
+          "tip_mm": 52.12,
+          "target": 0.572,
+          "target_mm": 81.57
+        },
+        "mlp": {
+          "joints": 0.2274,
+          "tip": 0.7159,
+          "tip_mm": 62.23,
+          "target": 0.3741,
+          "target_mm": 96.65
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.329,
+          "tip": 0.7071,
+          "tip_mm": 63.76,
+          "target": 0.4479,
+          "target_mm": 95.19
+        },
+        "mlp": {
+          "joints": 0.3689,
+          "tip": 0.7192,
+          "tip_mm": 61.73,
+          "target": 0.4393,
+          "target_mm": 95.01
+        }
+      },
+      "latent_std": 0.0789879634976387,
+      "paired_win": 0.6224489808082581
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.0486,
+          "tip": 0.2863,
+          "tip_mm": 108.56,
+          "target": -0.0952,
+          "target_mm": 134.45
+        },
+        "mlp": {
+          "joints": 0.2185,
+          "tip": 0.3719,
+          "tip_mm": 98.19,
+          "target": 0.0848,
+          "target_mm": 129.25
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.1281,
+          "tip": 0.4199,
+          "tip_mm": 94.2,
+          "target": 0.5741,
+          "target_mm": 79.95
+        },
+        "mlp": {
+          "joints": 0.1011,
+          "tip": 0.3821,
+          "tip_mm": 97.98,
+          "target": 0.4047,
+          "target_mm": 95.44
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3219,
+          "tip": 0.7696,
+          "tip_mm": 53.46,
+          "target": 0.5903,
+          "target_mm": 79.94
+        },
+        "mlp": {
+          "joints": 0.2836,
+          "tip": 0.7287,
+          "tip_mm": 58.38,
+          "target": 0.3372,
+          "target_mm": 100.42
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.0884,
+          "tip": 0.0611,
+          "tip_mm": 125.34,
+          "target": -0.2516,
+          "target_mm": 145.4
+        },
+        "mlp": {
+          "joints": 0.0665,
+          "tip": 0.1532,
+          "tip_mm": 115.97,
+          "target": 0.188,
+          "target_mm": 120.79
+        }
+      },
+      "latent_std": 0.03391140699386597,
+      "paired_win": 0.7704081535339355
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": -0.02,
+          "tip": 0.2137,
+          "tip_mm": 120.87,
+          "target": -0.2554,
+          "target_mm": 139.59
+        },
+        "mlp": {
+          "joints": 0.1789,
+          "tip": 0.3281,
+          "tip_mm": 108.73,
+          "target": -0.0376,
+          "target_mm": 140.28
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.1558,
+          "tip": -0.1468,
+          "tip_mm": 142.87,
+          "target": 0.5741,
+          "target_mm": 79.95
+        },
+        "mlp": {
+          "joints": -0.1766,
+          "tip": -0.199,
+          "tip_mm": 146.06,
+          "target": 0.4047,
+          "target_mm": 95.44
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2712,
+          "tip": 0.8091,
+          "tip_mm": 51.97,
+          "target": 0.4403,
+          "target_mm": 91.87
+        },
+        "mlp": {
+          "joints": 0.2782,
+          "tip": 0.7535,
+          "tip_mm": 60.5,
+          "target": 0.161,
+          "target_mm": 113.91
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.4286,
+          "tip": -0.4997,
+          "tip_mm": 166.63,
+          "target": -0.4773,
+          "target_mm": 153.59
+        },
+        "mlp": {
+          "joints": -0.2048,
+          "tip": -0.3874,
+          "tip_mm": 158.33,
+          "target": 0.0534,
+          "target_mm": 131.66
+        }
+      },
+      "latent_std": 0.026881644502282143,
+      "paired_win": 0.8367347121238708
+    },
+    "coarse10": {
+      "direct": 0.00892176479101181,
+      "composed": 0.007744322065263987,
+      "copy": 0.013394331559538841,
+      "disagreement_error_r": 0.3554747547875655
+    }
+  },
+  "motion-pde": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "motion",
+      "kind": "pde",
+      "params": 2429734,
+      "loss": 0.4115053415298462,
+      "seconds": 48.149534125011996
+    },
+    "n": 196,
+    "action_grad": 0.000315059267450124,
+    "initial": {
+      "linear": {
+        "joints": 0.2348,
+        "tip": 0.7671,
+        "tip_mm": 55.36,
+        "target": 0.5793,
+        "target_mm": 80.18
+      },
+      "mlp": {
+        "joints": 0.2418,
+        "tip": 0.7469,
+        "tip_mm": 56.61,
+        "target": 0.4092,
+        "target_mm": 94.34
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.2907,
+          "tip": 0.75,
+          "tip_mm": 55.22,
+          "target": 0.5339,
+          "target_mm": 85.9
+        },
+        "mlp": {
+          "joints": 0.3069,
+          "tip": 0.7371,
+          "tip_mm": 56.47,
+          "target": 0.4474,
+          "target_mm": 92.97
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2053,
+          "tip": 0.7355,
+          "tip_mm": 59.84,
+          "target": 0.5793,
+          "target_mm": 80.18
+        },
+        "mlp": {
+          "joints": 0.211,
+          "tip": 0.714,
+          "tip_mm": 61.54,
+          "target": 0.4092,
+          "target_mm": 94.34
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.284,
+          "tip": 0.7541,
+          "tip_mm": 55.42,
+          "target": 0.5649,
+          "target_mm": 81.19
+        },
+        "mlp": {
+          "joints": 0.3034,
+          "tip": 0.7594,
+          "tip_mm": 55.13,
+          "target": 0.3766,
+          "target_mm": 93.42
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2867,
+          "tip": 0.7464,
+          "tip_mm": 56.38,
+          "target": 0.5165,
+          "target_mm": 87.34
+        },
+        "mlp": {
+          "joints": 0.3098,
+          "tip": 0.7317,
+          "tip_mm": 57.97,
+          "target": 0.4221,
+          "target_mm": 95.01
+        }
+      },
+      "latent_std": 0.08639901876449585,
+      "paired_win": 0.6122449040412903
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.2148,
+          "tip": 0.4895,
+          "tip_mm": 87.34,
+          "target": -0.1124,
+          "target_mm": 132.45
+        },
+        "mlp": {
+          "joints": 0.2732,
+          "tip": 0.5153,
+          "tip_mm": 84.48,
+          "target": 0.1862,
+          "target_mm": 121.0
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0202,
+          "tip": 0.402,
+          "tip_mm": 96.66,
+          "target": 0.5793,
+          "target_mm": 80.18
+        },
+        "mlp": {
+          "joints": 0.0162,
+          "tip": 0.3825,
+          "tip_mm": 98.23,
+          "target": 0.4092,
+          "target_mm": 94.34
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2614,
+          "tip": 0.766,
+          "tip_mm": 52.31,
+          "target": 0.5059,
+          "target_mm": 88.26
+        },
+        "mlp": {
+          "joints": 0.2624,
+          "tip": 0.7322,
+          "tip_mm": 56.35,
+          "target": 0.3382,
+          "target_mm": 102.07
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.0541,
+          "tip": 0.2885,
+          "tip_mm": 106.18,
+          "target": -0.3655,
+          "target_mm": 148.99
+        },
+        "mlp": {
+          "joints": 0.1361,
+          "tip": 0.2907,
+          "tip_mm": 105.05,
+          "target": 0.0182,
+          "target_mm": 132.84
+        }
+      },
+      "latent_std": 0.040001969784498215,
+      "paired_win": 0.7551020383834839
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.1876,
+          "tip": 0.3597,
+          "tip_mm": 106.06,
+          "target": -0.1624,
+          "target_mm": 134.09
+        },
+        "mlp": {
+          "joints": 0.2249,
+          "tip": 0.3938,
+          "tip_mm": 102.77,
+          "target": 0.109,
+          "target_mm": 127.63
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.2657,
+          "tip": -0.1561,
+          "tip_mm": 144.06,
+          "target": 0.5793,
+          "target_mm": 80.18
+        },
+        "mlp": {
+          "joints": -0.2788,
+          "tip": -0.1966,
+          "tip_mm": 146.78,
+          "target": 0.4092,
+          "target_mm": 94.34
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2558,
+          "tip": 0.7947,
+          "tip_mm": 51.28,
+          "target": 0.4188,
+          "target_mm": 96.01
+        },
+        "mlp": {
+          "joints": 0.3216,
+          "tip": 0.7767,
+          "tip_mm": 54.34,
+          "target": 0.1837,
+          "target_mm": 112.18
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.2537,
+          "tip": -0.3897,
+          "tip_mm": 158.74,
+          "target": -0.9334,
+          "target_mm": 176.85
+        },
+        "mlp": {
+          "joints": -0.2057,
+          "tip": -0.3382,
+          "tip_mm": 155.52,
+          "target": -0.3008,
+          "target_mm": 152.23
+        }
+      },
+      "latent_std": 0.03012188710272312,
+      "paired_win": 0.8571428656578064
+    },
+    "coarse10": {
+      "direct": 0.008568341843783855,
+      "composed": 0.0075040096417069435,
+      "copy": 0.012429560534656048,
+      "disagreement_error_r": 0.3598883877988551
+    }
+  },
+  "motion-vit": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 17,
+      "run": "motion",
+      "kind": "vit",
+      "params": 2458406,
+      "loss": 0.4027506411075592,
+      "seconds": 50.65339233299892
+    },
+    "n": 196,
+    "action_grad": 0.00039198732702061534,
+    "initial": {
+      "linear": {
+        "joints": 0.3511,
+        "tip": 0.8283,
+        "tip_mm": 46.64,
+        "target": 0.6475,
+        "target_mm": 75.69
+      },
+      "mlp": {
+        "joints": 0.2802,
+        "tip": 0.7995,
+        "tip_mm": 51.83,
+        "target": 0.3907,
+        "target_mm": 97.27
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.3018,
+          "tip": 0.7651,
+          "tip_mm": 55.6,
+          "target": 0.4377,
+          "target_mm": 94.63
+        },
+        "mlp": {
+          "joints": 0.3485,
+          "tip": 0.7811,
+          "tip_mm": 53.15,
+          "target": 0.3159,
+          "target_mm": 103.74
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.3313,
+          "tip": 0.8019,
+          "tip_mm": 51.76,
+          "target": 0.6475,
+          "target_mm": 75.69
+        },
+        "mlp": {
+          "joints": 0.2581,
+          "tip": 0.7647,
+          "tip_mm": 57.1,
+          "target": 0.3907,
+          "target_mm": 97.27
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3449,
+          "tip": 0.8197,
+          "tip_mm": 47.96,
+          "target": 0.5984,
+          "target_mm": 79.16
+        },
+        "mlp": {
+          "joints": 0.2675,
+          "tip": 0.7685,
+          "tip_mm": 55.25,
+          "target": 0.34,
+          "target_mm": 99.99
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2965,
+          "tip": 0.7575,
+          "tip_mm": 57.85,
+          "target": 0.5045,
+          "target_mm": 87.77
+        },
+        "mlp": {
+          "joints": 0.3411,
+          "tip": 0.7621,
+          "tip_mm": 56.33,
+          "target": 0.3679,
+          "target_mm": 100.12
+        }
+      },
+      "latent_std": 0.08947008103132248,
+      "paired_win": 0.5969387888908386
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.0478,
+          "tip": 0.4426,
+          "tip_mm": 91.04,
+          "target": -0.1522,
+          "target_mm": 135.96
+        },
+        "mlp": {
+          "joints": 0.2528,
+          "tip": 0.5157,
+          "tip_mm": 85.21,
+          "target": -0.0178,
+          "target_mm": 131.25
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.1479,
+          "tip": 0.4686,
+          "tip_mm": 91.0,
+          "target": 0.6475,
+          "target_mm": 75.69
+        },
+        "mlp": {
+          "joints": 0.0809,
+          "tip": 0.4187,
+          "tip_mm": 93.33,
+          "target": 0.3907,
+          "target_mm": 97.27
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3477,
+          "tip": 0.8269,
+          "tip_mm": 45.08,
+          "target": 0.5519,
+          "target_mm": 85.36
+        },
+        "mlp": {
+          "joints": 0.3103,
+          "tip": 0.7794,
+          "tip_mm": 53.37,
+          "target": 0.3439,
+          "target_mm": 102.46
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.1033,
+          "tip": 0.2432,
+          "tip_mm": 108.83,
+          "target": 0.0437,
+          "target_mm": 123.07
+        },
+        "mlp": {
+          "joints": 0.0678,
+          "tip": 0.221,
+          "tip_mm": 110.8,
+          "target": 0.1405,
+          "target_mm": 117.5
+        }
+      },
+      "latent_std": 0.04810168966650963,
+      "paired_win": 0.75
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.0947,
+          "tip": 0.3071,
+          "tip_mm": 111.24,
+          "target": -0.2922,
+          "target_mm": 149.86
+        },
+        "mlp": {
+          "joints": 0.2151,
+          "tip": 0.3625,
+          "tip_mm": 105.96,
+          "target": -0.0943,
+          "target_mm": 140.18
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.121,
+          "tip": -0.0982,
+          "tip_mm": 140.42,
+          "target": 0.6475,
+          "target_mm": 75.69
+        },
+        "mlp": {
+          "joints": -0.1852,
+          "tip": -0.1548,
+          "tip_mm": 142.35,
+          "target": 0.3907,
+          "target_mm": 97.27
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3329,
+          "tip": 0.8383,
+          "tip_mm": 46.25,
+          "target": 0.4379,
+          "target_mm": 93.33
+        },
+        "mlp": {
+          "joints": 0.2564,
+          "tip": 0.785,
+          "tip_mm": 53.32,
+          "target": 0.1446,
+          "target_mm": 117.94
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.2767,
+          "tip": -0.2018,
+          "tip_mm": 148.18,
+          "target": -0.0307,
+          "target_mm": 130.32
+        },
+        "mlp": {
+          "joints": -0.1884,
+          "tip": -0.2539,
+          "tip_mm": 150.72,
+          "target": 0.0699,
+          "target_mm": 124.85
+        }
+      },
+      "latent_std": 0.03855520486831665,
+      "paired_win": 0.8214285969734192
+    },
+    "coarse10": {
+      "direct": 0.010232397355139256,
+      "composed": 0.008918463252484798,
+      "copy": 0.016099637374281883,
+      "disagreement_error_r": 0.39666961691427516
+    }
+  },
+  "motion29-nodiff": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 29,
+      "run": "motion29",
+      "kind": "nodiff",
+      "params": 2429734,
+      "loss": 0.38828301429748535,
+      "seconds": 34.6698013330024
+    },
+    "n": 196,
+    "action_grad": 0.0002628517395351082,
+    "initial": {
+      "linear": {
+        "joints": 0.3012,
+        "tip": 0.8025,
+        "tip_mm": 52.31,
+        "target": 0.6509,
+        "target_mm": 72.67
+      },
+      "mlp": {
+        "joints": 0.3223,
+        "tip": 0.761,
+        "tip_mm": 56.51,
+        "target": 0.4699,
+        "target_mm": 89.79
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.2535,
+          "tip": 0.7427,
+          "tip_mm": 60.31,
+          "target": 0.5222,
+          "target_mm": 86.23
+        },
+        "mlp": {
+          "joints": 0.3697,
+          "tip": 0.7488,
+          "tip_mm": 57.77,
+          "target": 0.4229,
+          "target_mm": 95.48
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.277,
+          "tip": 0.7725,
+          "tip_mm": 56.58,
+          "target": 0.6509,
+          "target_mm": 72.67
+        },
+        "mlp": {
+          "joints": 0.2925,
+          "tip": 0.7284,
+          "tip_mm": 60.89,
+          "target": 0.4699,
+          "target_mm": 89.79
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2895,
+          "tip": 0.7618,
+          "tip_mm": 56.2,
+          "target": 0.6448,
+          "target_mm": 74.46
+        },
+        "mlp": {
+          "joints": 0.2515,
+          "tip": 0.7591,
+          "tip_mm": 56.65,
+          "target": 0.4066,
+          "target_mm": 94.47
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2509,
+          "tip": 0.7373,
+          "tip_mm": 60.93,
+          "target": 0.536,
+          "target_mm": 84.48
+        },
+        "mlp": {
+          "joints": 0.3608,
+          "tip": 0.738,
+          "tip_mm": 59.09,
+          "target": 0.4344,
+          "target_mm": 94.47
+        }
+      },
+      "latent_std": 0.06783471256494522,
+      "paired_win": 0.6071428656578064
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.1933,
+          "tip": 0.4405,
+          "tip_mm": 91.61,
+          "target": 0.0887,
+          "target_mm": 131.11
+        },
+        "mlp": {
+          "joints": 0.2362,
+          "tip": 0.4294,
+          "tip_mm": 94.18,
+          "target": 0.0617,
+          "target_mm": 135.94
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.1108,
+          "tip": 0.4587,
+          "tip_mm": 92.1,
+          "target": 0.6509,
+          "target_mm": 72.67
+        },
+        "mlp": {
+          "joints": 0.1225,
+          "tip": 0.4052,
+          "tip_mm": 96.39,
+          "target": 0.4699,
+          "target_mm": 89.79
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2896,
+          "tip": 0.7921,
+          "tip_mm": 52.59,
+          "target": 0.609,
+          "target_mm": 75.95
+        },
+        "mlp": {
+          "joints": 0.3065,
+          "tip": 0.7546,
+          "tip_mm": 58.3,
+          "target": 0.4313,
+          "target_mm": 93.67
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.0511,
+          "tip": 0.2337,
+          "tip_mm": 109.34,
+          "target": 0.1462,
+          "target_mm": 127.09
+        },
+        "mlp": {
+          "joints": 0.0893,
+          "tip": 0.1909,
+          "tip_mm": 114.16,
+          "target": 0.1448,
+          "target_mm": 129.43
+        }
+      },
+      "latent_std": 0.02722134254872799,
+      "paired_win": 0.795918345451355
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.156,
+          "tip": 0.3425,
+          "tip_mm": 108.44,
+          "target": -0.0501,
+          "target_mm": 143.93
+        },
+        "mlp": {
+          "joints": 0.2037,
+          "tip": 0.3392,
+          "tip_mm": 109.6,
+          "target": -0.0416,
+          "target_mm": 144.29
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.135,
+          "tip": -0.1103,
+          "tip_mm": 141.39,
+          "target": 0.6509,
+          "target_mm": 72.67
+        },
+        "mlp": {
+          "joints": -0.1342,
+          "tip": -0.1334,
+          "tip_mm": 143.56,
+          "target": 0.4699,
+          "target_mm": 89.79
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.293,
+          "tip": 0.7999,
+          "tip_mm": 54.65,
+          "target": 0.5844,
+          "target_mm": 80.03
+        },
+        "mlp": {
+          "joints": 0.3518,
+          "tip": 0.7646,
+          "tip_mm": 59.56,
+          "target": 0.324,
+          "target_mm": 101.61
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.1073,
+          "tip": -0.1574,
+          "tip_mm": 145.33,
+          "target": 0.0444,
+          "target_mm": 137.19
+        },
+        "mlp": {
+          "joints": -0.1373,
+          "tip": -0.2765,
+          "tip_mm": 153.54,
+          "target": 0.0613,
+          "target_mm": 136.57
+        }
+      },
+      "latent_std": 0.020246462896466255,
+      "paired_win": 0.8520408272743225
+    },
+    "coarse10": {
+      "direct": 0.006694177631288767,
+      "composed": 0.005809899419546127,
+      "copy": 0.010009520687162876,
+      "disagreement_error_r": 0.4826723392313911
+    }
+  },
+  "motion29-pde": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 29,
+      "run": "motion29",
+      "kind": "pde",
+      "params": 2429734,
+      "loss": 0.38503342866897583,
+      "seconds": 31.600281874998473
+    },
+    "n": 196,
+    "action_grad": 0.00024342883261851966,
+    "initial": {
+      "linear": {
+        "joints": 0.2881,
+        "tip": 0.7703,
+        "tip_mm": 53.3,
+        "target": 0.6325,
+        "target_mm": 73.52
+      },
+      "mlp": {
+        "joints": 0.327,
+        "tip": 0.7352,
+        "tip_mm": 58.51,
+        "target": 0.5168,
+        "target_mm": 86.01
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.3275,
+          "tip": 0.7509,
+          "tip_mm": 56.46,
+          "target": 0.6101,
+          "target_mm": 79.49
+        },
+        "mlp": {
+          "joints": 0.3679,
+          "tip": 0.7252,
+          "tip_mm": 59.87,
+          "target": 0.4944,
+          "target_mm": 89.5
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2605,
+          "tip": 0.7418,
+          "tip_mm": 57.15,
+          "target": 0.6325,
+          "target_mm": 73.52
+        },
+        "mlp": {
+          "joints": 0.3002,
+          "tip": 0.7026,
+          "tip_mm": 62.57,
+          "target": 0.5168,
+          "target_mm": 86.01
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2497,
+          "tip": 0.7384,
+          "tip_mm": 56.66,
+          "target": 0.6394,
+          "target_mm": 76.46
+        },
+        "mlp": {
+          "joints": 0.2709,
+          "tip": 0.7388,
+          "tip_mm": 58.69,
+          "target": 0.5399,
+          "target_mm": 83.3
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.3168,
+          "tip": 0.7364,
+          "tip_mm": 58.36,
+          "target": 0.6079,
+          "target_mm": 79.59
+        },
+        "mlp": {
+          "joints": 0.3576,
+          "tip": 0.7122,
+          "tip_mm": 61.51,
+          "target": 0.4984,
+          "target_mm": 89.1
+        }
+      },
+      "latent_std": 0.07434754818677902,
+      "paired_win": 0.6173469424247742
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.1293,
+          "tip": 0.3196,
+          "tip_mm": 107.31,
+          "target": 0.1242,
+          "target_mm": 130.22
+        },
+        "mlp": {
+          "joints": 0.2338,
+          "tip": 0.3871,
+          "tip_mm": 98.77,
+          "target": 0.0654,
+          "target_mm": 135.59
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0669,
+          "tip": 0.4037,
+          "tip_mm": 94.03,
+          "target": 0.6325,
+          "target_mm": 73.52
+        },
+        "mlp": {
+          "joints": 0.1224,
+          "tip": 0.3775,
+          "tip_mm": 96.93,
+          "target": 0.5168,
+          "target_mm": 86.01
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.1404,
+          "tip": 0.7406,
+          "tip_mm": 56.56,
+          "target": 0.5994,
+          "target_mm": 78.08
+        },
+        "mlp": {
+          "joints": 0.2777,
+          "tip": 0.7304,
+          "tip_mm": 58.21,
+          "target": 0.3875,
+          "target_mm": 95.51
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.0738,
+          "tip": 0.0598,
+          "tip_mm": 125.62,
+          "target": 0.1756,
+          "target_mm": 124.38
+        },
+        "mlp": {
+          "joints": 0.0654,
+          "tip": 0.1567,
+          "tip_mm": 117.21,
+          "target": 0.1011,
+          "target_mm": 132.56
+        }
+      },
+      "latent_std": 0.02869066596031189,
+      "paired_win": 0.75
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.0898,
+          "tip": 0.1476,
+          "tip_mm": 128.09,
+          "target": -0.1719,
+          "target_mm": 149.38
+        },
+        "mlp": {
+          "joints": 0.1926,
+          "tip": 0.2919,
+          "tip_mm": 113.45,
+          "target": -0.0827,
+          "target_mm": 145.25
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.1838,
+          "tip": -0.1598,
+          "tip_mm": 143.31,
+          "target": 0.6325,
+          "target_mm": 73.52
+        },
+        "mlp": {
+          "joints": -0.1212,
+          "tip": -0.1726,
+          "tip_mm": 144.29,
+          "target": 0.5168,
+          "target_mm": 86.01
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2722,
+          "tip": 0.7962,
+          "tip_mm": 55.07,
+          "target": 0.5634,
+          "target_mm": 77.68
+        },
+        "mlp": {
+          "joints": 0.2876,
+          "tip": 0.7874,
+          "tip_mm": 56.31,
+          "target": 0.2934,
+          "target_mm": 103.18
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.3473,
+          "tip": -0.4637,
+          "tip_mm": 166.53,
+          "target": -0.0239,
+          "target_mm": 137.65
+        },
+        "mlp": {
+          "joints": -0.2019,
+          "tip": -0.3013,
+          "tip_mm": 155.28,
+          "target": 0.0047,
+          "target_mm": 138.89
+        }
+      },
+      "latent_std": 0.020070621743798256,
+      "paired_win": 0.8622449040412903
+    },
+    "coarse10": {
+      "direct": 0.006854768376797438,
+      "composed": 0.005951239727437496,
+      "copy": 0.009843416512012482,
+      "disagreement_error_r": 0.4247583650735158
+    }
+  },
+  "motion29-vit": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 29,
+      "run": "motion29",
+      "kind": "vit",
+      "params": 2458406,
+      "loss": 0.3982159495353699,
+      "seconds": 29.707002917013597
+    },
+    "n": 196,
+    "action_grad": 0.00035361104528419673,
+    "initial": {
+      "linear": {
+        "joints": 0.3488,
+        "tip": 0.8083,
+        "tip_mm": 50.08,
+        "target": 0.693,
+        "target_mm": 68.52
+      },
+      "mlp": {
+        "joints": 0.3137,
+        "tip": 0.7733,
+        "tip_mm": 55.7,
+        "target": 0.5103,
+        "target_mm": 86.41
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.2558,
+          "tip": 0.7304,
+          "tip_mm": 61.57,
+          "target": 0.6057,
+          "target_mm": 77.06
+        },
+        "mlp": {
+          "joints": 0.3627,
+          "tip": 0.7649,
+          "tip_mm": 55.62,
+          "target": 0.5447,
+          "target_mm": 83.95
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.3235,
+          "tip": 0.7841,
+          "tip_mm": 53.41,
+          "target": 0.693,
+          "target_mm": 68.52
+        },
+        "mlp": {
+          "joints": 0.2933,
+          "tip": 0.7465,
+          "tip_mm": 58.8,
+          "target": 0.5103,
+          "target_mm": 86.41
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3554,
+          "tip": 0.8001,
+          "tip_mm": 49.38,
+          "target": 0.7055,
+          "target_mm": 67.24
+        },
+        "mlp": {
+          "joints": 0.3282,
+          "tip": 0.7339,
+          "tip_mm": 59.57,
+          "target": 0.5136,
+          "target_mm": 86.98
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2518,
+          "tip": 0.7089,
+          "tip_mm": 64.2,
+          "target": 0.5894,
+          "target_mm": 79.03
+        },
+        "mlp": {
+          "joints": 0.3588,
+          "tip": 0.7542,
+          "tip_mm": 57.15,
+          "target": 0.5227,
+          "target_mm": 86.24
+        }
+      },
+      "latent_std": 0.07354070991277695,
+      "paired_win": 0.5408163070678711
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": -0.0174,
+          "tip": 0.3785,
+          "tip_mm": 98.15,
+          "target": 0.1875,
+          "target_mm": 116.38
+        },
+        "mlp": {
+          "joints": 0.2397,
+          "tip": 0.4722,
+          "tip_mm": 90.13,
+          "target": 0.1843,
+          "target_mm": 122.86
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.1562,
+          "tip": 0.468,
+          "tip_mm": 90.39,
+          "target": 0.693,
+          "target_mm": 68.52
+        },
+        "mlp": {
+          "joints": 0.1387,
+          "tip": 0.3998,
+          "tip_mm": 96.61,
+          "target": 0.5103,
+          "target_mm": 86.41
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3092,
+          "tip": 0.7981,
+          "tip_mm": 47.87,
+          "target": 0.662,
+          "target_mm": 69.87
+        },
+        "mlp": {
+          "joints": 0.3634,
+          "tip": 0.7232,
+          "tip_mm": 57.64,
+          "target": 0.4227,
+          "target_mm": 91.34
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.1617,
+          "tip": 0.132,
+          "tip_mm": 117.18,
+          "target": 0.2211,
+          "target_mm": 112.96
+        },
+        "mlp": {
+          "joints": 0.1152,
+          "tip": 0.2834,
+          "tip_mm": 106.8,
+          "target": 0.0672,
+          "target_mm": 131.46
+        }
+      },
+      "latent_std": 0.03977612778544426,
+      "paired_win": 0.7704081535339355
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": -0.0429,
+          "tip": 0.249,
+          "tip_mm": 115.22,
+          "target": -0.1358,
+          "target_mm": 134.98
+        },
+        "mlp": {
+          "joints": 0.1853,
+          "tip": 0.3544,
+          "tip_mm": 107.45,
+          "target": 0.065,
+          "target_mm": 130.83
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.0629,
+          "tip": -0.0616,
+          "tip_mm": 137.21,
+          "target": 0.693,
+          "target_mm": 68.52
+        },
+        "mlp": {
+          "joints": -0.0919,
+          "tip": -0.1712,
+          "tip_mm": 144.85,
+          "target": 0.5103,
+          "target_mm": 86.41
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2947,
+          "tip": 0.813,
+          "tip_mm": 49.82,
+          "target": 0.6354,
+          "target_mm": 73.57
+        },
+        "mlp": {
+          "joints": 0.2918,
+          "tip": 0.7725,
+          "tip_mm": 56.75,
+          "target": 0.4196,
+          "target_mm": 95.35
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.3945,
+          "tip": -0.3259,
+          "tip_mm": 154.24,
+          "target": -0.0602,
+          "target_mm": 126.72
+        },
+        "mlp": {
+          "joints": -0.1167,
+          "tip": -0.1548,
+          "tip_mm": 145.57,
+          "target": -0.1723,
+          "target_mm": 144.03
+        }
+      },
+      "latent_std": 0.0336170420050621,
+      "paired_win": 0.8469387888908386
+    },
+    "coarse10": {
+      "direct": 0.0074542067013680935,
+      "composed": 0.006556010339409113,
+      "copy": 0.011669628322124481,
+      "disagreement_error_r": 0.3144976535269439
+    }
+  },
+  "motion43-nodiff": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 43,
+      "run": "motion43",
+      "kind": "nodiff",
+      "params": 2429734,
+      "loss": 0.3806001543998718,
+      "seconds": 42.24093816599634
+    },
+    "n": 196,
+    "action_grad": 0.00029531106702052057,
+    "initial": {
+      "linear": {
+        "joints": 0.2764,
+        "tip": 0.7773,
+        "tip_mm": 53.25,
+        "target": 0.5304,
+        "target_mm": 84.31
+      },
+      "mlp": {
+        "joints": 0.3049,
+        "tip": 0.7683,
+        "tip_mm": 54.54,
+        "target": 0.2214,
+        "target_mm": 106.84
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.2565,
+          "tip": 0.7335,
+          "tip_mm": 59.97,
+          "target": 0.426,
+          "target_mm": 93.84
+        },
+        "mlp": {
+          "joints": 0.3645,
+          "tip": 0.7379,
+          "tip_mm": 57.69,
+          "target": 0.3137,
+          "target_mm": 103.78
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.2529,
+          "tip": 0.7508,
+          "tip_mm": 57.24,
+          "target": 0.5304,
+          "target_mm": 84.31
+        },
+        "mlp": {
+          "joints": 0.2835,
+          "tip": 0.7366,
+          "tip_mm": 59.19,
+          "target": 0.2214,
+          "target_mm": 106.84
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3107,
+          "tip": 0.77,
+          "tip_mm": 54.93,
+          "target": 0.4907,
+          "target_mm": 86.15
+        },
+        "mlp": {
+          "joints": 0.3122,
+          "tip": 0.7662,
+          "tip_mm": 56.45,
+          "target": 0.3398,
+          "target_mm": 99.34
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2421,
+          "tip": 0.7196,
+          "tip_mm": 62.6,
+          "target": 0.434,
+          "target_mm": 93.91
+        },
+        "mlp": {
+          "joints": 0.3594,
+          "tip": 0.7263,
+          "tip_mm": 59.64,
+          "target": 0.3041,
+          "target_mm": 104.69
+        }
+      },
+      "latent_std": 0.07116974890232086,
+      "paired_win": 0.6020408272743225
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.1479,
+          "tip": 0.3999,
+          "tip_mm": 97.36,
+          "target": 0.0905,
+          "target_mm": 129.93
+        },
+        "mlp": {
+          "joints": 0.2076,
+          "tip": 0.4406,
+          "tip_mm": 90.23,
+          "target": 0.0941,
+          "target_mm": 133.22
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.0895,
+          "tip": 0.4304,
+          "tip_mm": 94.2,
+          "target": 0.5304,
+          "target_mm": 84.31
+        },
+        "mlp": {
+          "joints": 0.1397,
+          "tip": 0.4052,
+          "tip_mm": 95.76,
+          "target": 0.2214,
+          "target_mm": 106.84
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.325,
+          "tip": 0.7565,
+          "tip_mm": 54.87,
+          "target": 0.5322,
+          "target_mm": 87.3
+        },
+        "mlp": {
+          "joints": 0.2673,
+          "tip": 0.745,
+          "tip_mm": 56.7,
+          "target": 0.2945,
+          "target_mm": 104.05
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.0438,
+          "tip": 0.1266,
+          "tip_mm": 119.33,
+          "target": 0.135,
+          "target_mm": 125.55
+        },
+        "mlp": {
+          "joints": 0.0632,
+          "tip": 0.196,
+          "tip_mm": 111.72,
+          "target": 0.1604,
+          "target_mm": 126.32
+        }
+      },
+      "latent_std": 0.030508751049637794,
+      "paired_win": 0.7806122303009033
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.1069,
+          "tip": 0.2861,
+          "tip_mm": 114.02,
+          "target": -0.1177,
+          "target_mm": 149.0
+        },
+        "mlp": {
+          "joints": 0.1658,
+          "tip": 0.3655,
+          "tip_mm": 102.43,
+          "target": -0.1471,
+          "target_mm": 150.22
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.1337,
+          "tip": -0.1095,
+          "tip_mm": 141.39,
+          "target": 0.5304,
+          "target_mm": 84.31
+        },
+        "mlp": {
+          "joints": -0.1028,
+          "tip": -0.1544,
+          "tip_mm": 144.02,
+          "target": 0.2214,
+          "target_mm": 106.84
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2907,
+          "tip": 0.7961,
+          "tip_mm": 53.45,
+          "target": 0.447,
+          "target_mm": 89.81
+        },
+        "mlp": {
+          "joints": 0.3342,
+          "tip": 0.7791,
+          "tip_mm": 55.94,
+          "target": 0.0435,
+          "target_mm": 121.33
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.3158,
+          "tip": -0.4578,
+          "tip_mm": 163.32,
+          "target": -0.0465,
+          "target_mm": 142.39
+        },
+        "mlp": {
+          "joints": -0.2038,
+          "tip": -0.378,
+          "tip_mm": 155.8,
+          "target": 0.0626,
+          "target_mm": 131.39
+        }
+      },
+      "latent_std": 0.025020083412528038,
+      "paired_win": 0.8775510191917419
+    },
+    "coarse10": {
+      "direct": 0.0070336684584617615,
+      "composed": 0.00603226013481617,
+      "copy": 0.01039273850619793,
+      "disagreement_error_r": 0.4189218785389208
+    }
+  },
+  "motion43-pde": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 43,
+      "run": "motion43",
+      "kind": "pde",
+      "params": 2429734,
+      "loss": 0.3788895010948181,
+      "seconds": 33.62530170800164
+    },
+    "n": 196,
+    "action_grad": 0.000298868166282773,
+    "initial": {
+      "linear": {
+        "joints": 0.1713,
+        "tip": 0.7693,
+        "tip_mm": 55.47,
+        "target": 0.6189,
+        "target_mm": 76.99
+      },
+      "mlp": {
+        "joints": 0.2544,
+        "tip": 0.7898,
+        "tip_mm": 53.2,
+        "target": 0.5179,
+        "target_mm": 86.03
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.2694,
+          "tip": 0.7601,
+          "tip_mm": 55.56,
+          "target": 0.5788,
+          "target_mm": 81.45
+        },
+        "mlp": {
+          "joints": 0.3438,
+          "tip": 0.7764,
+          "tip_mm": 53.12,
+          "target": 0.4862,
+          "target_mm": 89.97
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.1424,
+          "tip": 0.7401,
+          "tip_mm": 59.53,
+          "target": 0.6189,
+          "target_mm": 76.99
+        },
+        "mlp": {
+          "joints": 0.2275,
+          "tip": 0.7583,
+          "tip_mm": 57.25,
+          "target": 0.5179,
+          "target_mm": 86.03
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.1882,
+          "tip": 0.7906,
+          "tip_mm": 53.19,
+          "target": 0.6593,
+          "target_mm": 71.3
+        },
+        "mlp": {
+          "joints": 0.2496,
+          "tip": 0.7812,
+          "tip_mm": 54.32,
+          "target": 0.4623,
+          "target_mm": 91.58
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2617,
+          "tip": 0.7436,
+          "tip_mm": 58.11,
+          "target": 0.5871,
+          "target_mm": 80.27
+        },
+        "mlp": {
+          "joints": 0.3376,
+          "tip": 0.7574,
+          "tip_mm": 55.95,
+          "target": 0.4938,
+          "target_mm": 88.68
+        }
+      },
+      "latent_std": 0.0747884213924408,
+      "paired_win": 0.6377550959587097
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": 0.192,
+          "tip": 0.4426,
+          "tip_mm": 92.99,
+          "target": 0.0538,
+          "target_mm": 130.84
+        },
+        "mlp": {
+          "joints": 0.3025,
+          "tip": 0.5132,
+          "tip_mm": 84.81,
+          "target": 0.078,
+          "target_mm": 132.38
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.014,
+          "tip": 0.3972,
+          "tip_mm": 97.51,
+          "target": 0.6189,
+          "target_mm": 76.99
+        },
+        "mlp": {
+          "joints": 0.076,
+          "tip": 0.4199,
+          "tip_mm": 95.03,
+          "target": 0.5179,
+          "target_mm": 86.03
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2704,
+          "tip": 0.7903,
+          "tip_mm": 52.54,
+          "target": 0.5599,
+          "target_mm": 79.28
+        },
+        "mlp": {
+          "joints": 0.3236,
+          "tip": 0.7775,
+          "tip_mm": 54.05,
+          "target": 0.3517,
+          "target_mm": 98.59
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.0157,
+          "tip": 0.1972,
+          "tip_mm": 112.94,
+          "target": 0.1058,
+          "target_mm": 127.26
+        },
+        "mlp": {
+          "joints": 0.1054,
+          "tip": 0.1958,
+          "tip_mm": 111.46,
+          "target": 0.1628,
+          "target_mm": 123.68
+        }
+      },
+      "latent_std": 0.0319698341190815,
+      "paired_win": 0.8010203838348389
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": 0.1521,
+          "tip": 0.3393,
+          "tip_mm": 108.84,
+          "target": -0.1964,
+          "target_mm": 151.69
+        },
+        "mlp": {
+          "joints": 0.2489,
+          "tip": 0.4294,
+          "tip_mm": 98.68,
+          "target": -0.2246,
+          "target_mm": 154.24
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.2334,
+          "tip": -0.1473,
+          "tip_mm": 143.29,
+          "target": 0.6189,
+          "target_mm": 76.99
+        },
+        "mlp": {
+          "joints": -0.1508,
+          "tip": -0.133,
+          "tip_mm": 142.25,
+          "target": 0.5179,
+          "target_mm": 86.03
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.2487,
+          "tip": 0.7968,
+          "tip_mm": 55.12,
+          "target": 0.4917,
+          "target_mm": 87.53
+        },
+        "mlp": {
+          "joints": 0.3346,
+          "tip": 0.7832,
+          "tip_mm": 55.51,
+          "target": 0.2449,
+          "target_mm": 107.08
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.4056,
+          "tip": -0.3249,
+          "tip_mm": 154.81,
+          "target": -0.0675,
+          "target_mm": 142.16
+        },
+        "mlp": {
+          "joints": -0.2366,
+          "tip": -0.3864,
+          "tip_mm": 156.71,
+          "target": -0.0012,
+          "target_mm": 135.32
+        }
+      },
+      "latent_std": 0.026210540905594826,
+      "paired_win": 0.8673469424247742
+    },
+    "coarse10": {
+      "direct": 0.007269419729709625,
+      "composed": 0.006120029371231794,
+      "copy": 0.010633181780576706,
+      "disagreement_error_r": 0.4994089597618315
+    }
+  },
+  "motion43-vit": {
+    "meta": {
+      "models": [
+        "pde",
+        "nodiff",
+        "vit"
+      ],
+      "episodes": 1080,
+      "motion": 0.2,
+      "steps": 500,
+      "batch": 16,
+      "horizon": 10,
+      "device": "mps",
+      "seed": 43,
+      "run": "motion43",
+      "kind": "vit",
+      "params": 2458406,
+      "loss": 0.41018548607826233,
+      "seconds": 61.96431558400218
+    },
+    "n": 196,
+    "action_grad": 0.00033638556487858295,
+    "initial": {
+      "linear": {
+        "joints": 0.3291,
+        "tip": 0.7844,
+        "tip_mm": 50.29,
+        "target": 0.6198,
+        "target_mm": 76.04
+      },
+      "mlp": {
+        "joints": 0.2827,
+        "tip": 0.7322,
+        "tip_mm": 57.43,
+        "target": 0.3206,
+        "target_mm": 101.8
+      }
+    },
+    "1": {
+      "pred": {
+        "linear": {
+          "joints": 0.2171,
+          "tip": 0.697,
+          "tip_mm": 62.29,
+          "target": 0.5257,
+          "target_mm": 86.99
+        },
+        "mlp": {
+          "joints": 0.3533,
+          "tip": 0.714,
+          "tip_mm": 59.92,
+          "target": 0.3258,
+          "target_mm": 102.69
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.3101,
+          "tip": 0.759,
+          "tip_mm": 53.77,
+          "target": 0.6198,
+          "target_mm": 76.04
+        },
+        "mlp": {
+          "joints": 0.2558,
+          "tip": 0.7047,
+          "tip_mm": 60.28,
+          "target": 0.3206,
+          "target_mm": 101.8
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3471,
+          "tip": 0.8186,
+          "tip_mm": 46.36,
+          "target": 0.6032,
+          "target_mm": 77.18
+        },
+        "mlp": {
+          "joints": 0.2993,
+          "tip": 0.7552,
+          "tip_mm": 55.48,
+          "target": 0.2747,
+          "target_mm": 103.41
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": 0.2091,
+          "tip": 0.687,
+          "tip_mm": 63.97,
+          "target": 0.5483,
+          "target_mm": 84.34
+        },
+        "mlp": {
+          "joints": 0.3431,
+          "tip": 0.7017,
+          "tip_mm": 61.87,
+          "target": 0.3251,
+          "target_mm": 102.53
+        }
+      },
+      "latent_std": 0.06876073032617569,
+      "paired_win": 0.5918367505073547
+    },
+    "5": {
+      "pred": {
+        "linear": {
+          "joints": -0.5798,
+          "tip": 0.24,
+          "tip_mm": 105.46,
+          "target": 0.0689,
+          "target_mm": 128.54
+        },
+        "mlp": {
+          "joints": 0.223,
+          "tip": 0.4814,
+          "tip_mm": 85.07,
+          "target": -0.0033,
+          "target_mm": 129.39
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": 0.1549,
+          "tip": 0.4548,
+          "tip_mm": 90.56,
+          "target": 0.6198,
+          "target_mm": 76.04
+        },
+        "mlp": {
+          "joints": 0.0822,
+          "tip": 0.407,
+          "tip_mm": 93.04,
+          "target": 0.3206,
+          "target_mm": 101.8
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.3704,
+          "tip": 0.8096,
+          "tip_mm": 48.7,
+          "target": 0.5651,
+          "target_mm": 81.16
+        },
+        "mlp": {
+          "joints": 0.305,
+          "tip": 0.7664,
+          "tip_mm": 55.35,
+          "target": 0.1961,
+          "target_mm": 110.69
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -0.7173,
+          "tip": 0.0041,
+          "tip_mm": 123.34,
+          "target": 0.177,
+          "target_mm": 118.22
+        },
+        "mlp": {
+          "joints": 0.0488,
+          "tip": 0.2544,
+          "tip_mm": 106.24,
+          "target": -0.0154,
+          "target_mm": 128.67
+        }
+      },
+      "latent_std": 0.038961172103881836,
+      "paired_win": 0.7653061151504517
+    },
+    "10": {
+      "pred": {
+        "linear": {
+          "joints": -0.826,
+          "tip": 0.0295,
+          "tip_mm": 128.56,
+          "target": -0.2001,
+          "target_mm": 146.43
+        },
+        "mlp": {
+          "joints": 0.1413,
+          "tip": 0.3493,
+          "tip_mm": 103.98,
+          "target": -0.2273,
+          "target_mm": 141.52
+        }
+      },
+      "copy": {
+        "linear": {
+          "joints": -0.0768,
+          "tip": -0.0989,
+          "tip_mm": 140.23,
+          "target": 0.6198,
+          "target_mm": 76.04
+        },
+        "mlp": {
+          "joints": -0.1814,
+          "tip": -0.1242,
+          "tip_mm": 139.63,
+          "target": 0.3206,
+          "target_mm": 101.8
+        }
+      },
+      "observed": {
+        "linear": {
+          "joints": 0.4254,
+          "tip": 0.8168,
+          "tip_mm": 50.59,
+          "target": 0.4772,
+          "target_mm": 88.16
+        },
+        "mlp": {
+          "joints": 0.368,
+          "tip": 0.809,
+          "tip_mm": 53.92,
+          "target": -0.156,
+          "target_mm": 135.28
+        }
+      },
+      "shuffled": {
+        "linear": {
+          "joints": -1.1799,
+          "tip": -0.6419,
+          "tip_mm": 168.6,
+          "target": 0.0085,
+          "target_mm": 127.68
+        },
+        "mlp": {
+          "joints": -0.292,
+          "tip": -0.3185,
+          "tip_mm": 151.73,
+          "target": -0.2262,
+          "target_mm": 140.25
+        }
+      },
+      "latent_std": 0.03420623764395714,
+      "paired_win": 0.8520408272743225
+    },
+    "coarse10": {
+      "direct": 0.006782730109989643,
+      "composed": 0.005959395784884691,
+      "copy": 0.010497287847101688,
+      "disagreement_error_r": 0.3207811325570439
+    }
+  }
+}

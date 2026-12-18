@@ -21,5 +21,6 @@
   "kNN / nearest": "Démonstration voisine",
   "kNN / fixed": "Geste fixe",
   "cube-pde / macro10": "Choix parmi 32 gestes",
-  "cube-pde / change": "Écart latent + imitation"
+  "cube-pde / change": "Écart latent + imitation",
+  "cube-pde / latent": "But seul + imitation"
 }

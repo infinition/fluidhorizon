@@ -1,0 +1,107 @@
+<div align="center">
+<img src=".github/FluidHorizon.png" width="160" alt="SO-101"/>
+
+# FluidHorizon
+Visual planning and manipulation on a simulated SO-101 follower
+
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Platform](https://img.shields.io/badge/macOS-arm64-black)
+![Language](https://img.shields.io/badge/Python-3.12-green)
+[![CI](https://img.shields.io/badge/CI-local-lightgrey)](.github/workflows/ci.yml)
+![Release](https://img.shields.io/badge/release-research_preview-lightgrey)
+
+[English](#english) | [Français](#francais)
+</div>
+
+## English
+
+This Python research harness runs MuJoCo on the CPU and PyTorch on Apple MPS. Simulation only. The package has no motor driver or serial connection. Results and limitations are in [the pilot report](docs/pilot.md).
+
+![Scripted physical grasp](docs/screenshots/place.png)
+
+### Installation and source build
+
+On Apple Silicon, install uv and optionally FFmpeg for video. Run these commands in the repository. The Python sources run directly in the locked environment.
+
+```sh
+uv sync --frozen
+.venv/bin/python scripts/assets.py
+sh scripts/field.sh
+.venv/bin/python -m fluidhorizon.check
+.venv/bin/python -m pytest -q
+FH_LANG=en .venv/bin/mjpython -m fluidhorizon.view --task place
+```
+
+The first viewer example uses a scripted controller with privileged pose information. Use the mouse to move the camera, Space to pause, Right to step and R to replay. Interactive viewing requires mjpython on macOS. Run training, recording and tests with ordinary Python.
+
+### Architecture and reproduction
+
+Arm and Cube implement the Gymnasium API. The policy receives only current and goal RGB at 64×64. The six float commands are bounded increments relative to the previous servo targets, ordered by shoulder pan, shoulder lift, elbow flex, wrist flex, wrist roll and gripper. Radial scales are in env.py. Each decision step advances 20 × 2 ms. A separate info dictionary exposes physical state for evaluation. Goal frames are rendered from reference configurations. A real user would have to provide or specify the visual goal.
+
+The training path in models.py and train.py separates a shared encoder, a fine predictor, two command embeddings and a pooled predictor. probes.py evaluates frozen encoders. control.py implements batched CEM. See [the reproduction script](scripts/reproduce.sh) for the complete matrix. It writes data and checkpoints under work/. Use a fresh directory to preserve previous runs with the same names. Scripts require a working directory at the repository root. No hardware calibration is implied.
+
+### Legal Notice
+
+Independent project. No affiliation with or endorsement by TheRobotStudio, Hugging Face, Google DeepMind or Meta. The MIT license covers original harness code. External [SO-101 files](https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101) and [FluidWorld](https://github.com/infinition/FluidWorld/tree/3327721701265cc257187884179283bd16343ac1) are retrieved separately and retain their licenses. FluidWorld is CC BY-NC-SA 4.0. Its full field is loaded only for full and v1.
+
+<a id="francais"></a>
+## Français
+
+Le laboratoire simule un SO-101 follower sans connexion au bras réel. Le scénario de pointage utilise un repère rouge sans collision. Les tâches push et place utilisent un cube libre soumis aux contacts et à la gravité. Le cercle vert matérialise la zone de dépôt.
+
+![Pointage](docs/screenshots/reach.png)
+
+### Installation depuis les sources
+
+Exécuter les commandes de la section anglaise depuis ce dossier. Le code Python fonctionne directement dans l’environnement uv. FFmpeg est requis uniquement pour les vidéos. Sur le Mac déjà configuré, double-cliquer sur SO101.command lance la démonstration scriptée. Espace met en pause, R recommence, la flèche droite avance d’un pas. La souris oriente la caméra.
+
+```sh
+cd ~/Coding/FluidHorizon
+./SO101.command --task detour
+./SO101.command --task relay
+./SO101.command --live work/motion-pde.pt --task reach --seed 21008 --speed .4
+./SO101.command --live work/cube-pde.pt --task place --mode adaptive
+./SO101.command --trace work/confirm/motion-pde-short-reach-clean-21008.npz --speed .4
+./SO101.command --trace work/imitation/place-nearest-40000.npz
+FH_LANG=fr .venv/bin/python -m fluidhorizon.view --task place --video work/demo.mp4
+```
+
+### Architecture et expériences
+
+Le contrôleur voit deux images de 64 × 64 pixels, la scène et la pose souhaitée. Les commandes font varier les six consignes articulaires précédentes. Les incréments maximaux en radians figurent dans env.py. La simulation avance de 40 ms par pas. Le contrôleur CEM du pilote exécute cinq pas entre deux décisions. Le rendu de contrôle est distinct du rendu de présentation.
+
+Pour ajouter une politique, fournir une fonction qui prend le dictionnaire d’images et renvoie six nombres entre -1 et 1. Exemple de témoin immobile avec une décision par pas.
+
+```python
+import numpy as np
+from fluidhorizon.control import episode
+from fluidhorizon.cube import Cube
+
+with Cube("place") as env:
+    actions, metrics = episode(env, lambda obs: np.zeros(6), 70000, "clean", repeat=1)
+    np.savez("work/trace.npz", task="place", seed=70000, a=actions, label="zero")
+```
+
+Les poids, vidéos et données locales restent dans work/. Le [script complet](scripts/reproduce.sh) réutilise les épisodes présents et remplace les poids des expériences de même nom. Le [rapport du pilote](docs/pilot.md) distingue les résultats du modèle, les scripts privilégiés et l’imitation. Les actions simulées ne sont pas des commandes matérielles LeRobot.
+
+### Mention légale
+
+Projet indépendant de TheRobotStudio, Hugging Face, Google DeepMind et Meta. Les fichiers externes conservent leurs licences. Le code original du banc de test est sous licence MIT. Le champ complet importé depuis FluidWorld est sous CC BY-NC-SA 4.0.
+
+### Sélection d'un geste complet
+
+Pour revoir le choix du modèle parmi les démonstrations, lancer la première commande. La deuxième rejoue un essai du planificateur qui produit les commandes directement.
+
+```sh
+./SO101.command --trace work/options-cube-pde/macro10-40000.npz
+./SO101.command --trace work/cube-control/cube-pde-short-place-clean-41000.npz
+```
+
+Le test mirror inverse la direction du but avec la même position initiale. Le test change compare trois méthodes de recherche dans la bibliothèque de démonstrations. Seul le bras simulé est utilisé.
+
+Pour revoir les deux essais filmés sur la même scène, lancer séparément les commandes suivantes.
+
+```sh
+./SO101.command --trace work/change/latent-70002.npz
+./SO101.command --trace work/change/change-70002.npz
+```

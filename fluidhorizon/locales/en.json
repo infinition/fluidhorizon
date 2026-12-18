@@ -21,5 +21,6 @@
   "kNN / nearest": "Nearest demonstration",
   "kNN / fixed": "Fixed motion",
   "cube-pde / macro10": "Choice of 32 motions",
-  "cube-pde / change": "Latent change + imitation"
+  "cube-pde / change": "Latent change + imitation",
+  "cube-pde / latent": "Goal only + imitation"
 }

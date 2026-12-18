@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run python scripts/assets.py && sh scripts/field.sh
+      - run: uv run ruff check fluidhorizon scripts tests
+      - run: uv run python -m pytest -q
