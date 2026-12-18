@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 from .collect import waypoint
 from .cube import Cube, script
 from .env import Arm
-from .i18n import tr
+from .i18n import strings, tr
 
 
 def scene(task, size, limit):
@@ -179,6 +179,7 @@ def main():
                 str(f["label"]),
                 f["a"],
             )
+    label = strings.get(label, label)
     env = scene(task, 768 if args.video else 64, 200)
     try:
         if not args.trace:

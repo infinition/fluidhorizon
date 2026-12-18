@@ -16,5 +16,8 @@
   "height": "Hauteur",
   "goal": "Cible",
   "camera": "Caméra",
-  "commands": "Commandes"
+  "commands": "Commandes",
+  "pde / short": "FluidWorld adapté",
+  "kNN / nearest": "Démonstration voisine",
+  "kNN / fixed": "Geste fixe"
 }

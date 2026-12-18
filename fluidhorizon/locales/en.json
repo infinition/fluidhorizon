@@ -16,5 +16,8 @@
   "height": "Height",
   "goal": "Goal",
   "camera": "Camera",
-  "commands": "Commands"
+  "commands": "Commands",
+  "pde / short": "Adapted FluidWorld",
+  "kNN / nearest": "Nearest demonstration",
+  "kNN / fixed": "Fixed motion"
 }
