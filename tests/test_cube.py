@@ -1,5 +1,6 @@
 import numpy as np
-from fluidhorizon.cube import Cube,script
+
+from fluidhorizon.cube import Cube, script
 
 
 def test_free_cube_and_release():

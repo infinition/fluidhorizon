@@ -6,3 +6,9 @@ dependencies = ["mujoco>=3.3,<4", "numpy>=2", "torch>=2.7", "gymnasium>=1", "pil
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

@@ -1,13 +1,15 @@
 """Interactive replay and headless MP4 export from the same command trace."""
 
 import argparse
-import time
 import subprocess
+import time
 from pathlib import Path
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from .cube import Cube, script
+
 from .collect import waypoint
+from .cube import Cube, script
 from .env import Arm
 from .i18n import tr
 
@@ -33,8 +35,9 @@ def reference(env, seed):
 
 
 def play(env, seed, label, actions, speed, once):
-    import mujoco.viewer as viewer
     from threading import Event
+
+    import mujoco.viewer as viewer
 
     paused, rewind, single = Event(), Event(), Event()
 

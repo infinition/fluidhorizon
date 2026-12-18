@@ -4,7 +4,8 @@ import gymnasium as gym
 import mujoco as mj
 import numpy as np
 from scipy.optimize import least_squares
-from .env import Arm, SCENE, SCALE
+
+from .env import SCALE, SCENE, Arm
 
 BOX = """
     <body name="target" mocap="true">
