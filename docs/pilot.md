@@ -6,23 +6,23 @@
 
 ## Ce qui marche pour le dépôt
 
-Une bibliothèque contient 32 démonstrations de prise, transport et dépôt générées par cinématique inverse avec accès aux positions exactes. Sur une scène nouvelle, chaque méthode choisit une séquence puis la rejoue sans retour visuel. Le cube est libre, soumis à la gravité et aux contacts. La réussite exige que son centre dépasse 55 mm de hauteur en contact avec le bras, puis qu’il reste à moins de 26 mm du centre de la zone, posé et relâché, à moins de 4 cm/s pendant six pas. Le test s’arrête à la fin de la séquence enregistrée. Un dépôt tardif peut échouer malgré une faible erreur finale.
+Une bibliothèque contient 32 démonstrations de prise, transport et dépôt générées par cinématique inverse avec accès aux positions exactes. Sur une scène nouvelle, chaque méthode choisit une séquence puis la rejoue sans retour visuel. Le cube est libre, soumis à la gravité et aux contacts. La réussite exige que son centre dépasse 55 mm de hauteur en contact avec le bras, puis qu’il reste à moins de 26 mm du centre de la zone, posé et relâché, à moins de 4 cm/s pendant six pas. Le premier comptage s’arrêtait à la dernière commande. Pour corriger ce biais, j’ai rejoué les mêmes séquences avec une fenêtre de stabilisation de 20 pas maximum, sans changer les consignes.
 
-| Sélection du geste, mêmes 64 départs | Dépôts réussis | Bonne direction des deux côtés |
-|---|---:|---:|
-| Image but, distance latente | 36/64 | 27/64 |
-| Changement latent normalisé | 51/64 | 64/64 |
-| Image but, distance RGB | 53/64 | 64/64 |
+| Sélection du geste, mêmes 64 départs | Fin de séquence | Après stabilisation | Bonne direction des deux côtés |
+|---|---:|---:|---:|
+| Image but, distance latente | 36/64 | 43/64 | 27/64 |
+| Changement latent normalisé | 51/64 | 64/64 | 64/64 |
+| Image but, distance RGB | 53/64 | 64/64 | 64/64 |
 
 Pour le changement latent, calculer la différence entre les encodages du but et du départ, puis la normaliser. Choisir la démonstration dont la différence est la plus proche. Cette méthode utilise l’encodeur du modèle adapté au cube. Le prédicteur temporel reste inactif pendant la sélection. La comparaison apporte aussi une image supplémentaire à la méthode par différence. Une comparaison conditionnée sur les mêmes deux images reste à faire.
 
 Le test de direction inverse le côté de la zone de dépôt en conservant la position initiale de la pince et du cube. La direction est évaluée sur les deux versions. Le dépôt physique est mesuré sur la première. La cible et le cube varient dans un espace réduit avec caméra fixe. Le cube démarre sur une ligne de 13 mm, la pince est déjà au-dessus et le but est à gauche ou à droite. Les tâches de recherche et de préhension arbitraire restent ouvertes.
 
-Sur les 64 départs 70000 à 70063, le changement latent récupère 21 échecs du but seul et perd 6 réussites. Face aux pixels, il récupère 3 échecs et perd 5 réussites. Le cas 70002 de la vidéo a été sélectionné pour montrer la différence, de 179 mm à 8 mm. Les mesures globales sont dans docs/results/change.csv.
+Sur les 64 départs 70000 à 70063, les 13 échecs apparents de la méthode par différence deviennent des réussites après seulement un ou deux pas supplémentaires, soit 40 à 80 ms. Le critère de stabilité sur six pas était encore en cours à la fin du geste. Le cas 70002 de la vidéo a été sélectionné pour montrer la différence, de 179 mm à 8 mm. Les mesures globales sont dans docs/results/change.csv et settle.csv.
 
 ## Ce qui bloque le modèle prédictif
 
-Sur un premier lot de 32 scènes, le modèle adapté au cube prédit l’effet de chaque geste de la bibliothèque avec des sauts de dix commandes. Il réussit 17 dépôts. Il choisit le même geste 25 fois sur 32. Le modèle sans adaptation au cube en réussit 14. Sur ce lot, l’encodeur adapté seul en réussit 24, la comparaison RGB 30 et la première démonstration fixe 4. En poussée, la comparaison RGB n’en réussit que 6 contre 4 avec la démonstration fixe.
+Au délai initial sur un premier lot de 32 scènes, le modèle adapté au cube prédit l’effet de chaque geste de la bibliothèque avec des sauts de dix commandes. Il réussit 17 dépôts. Il choisit le même geste 25 fois sur 32. Le modèle sans adaptation au cube en réussit 14. Sur ce lot, l’encodeur adapté seul en réussit 24, la comparaison RGB 30 et la première démonstration fixe 4. Après stabilisation, le choix par sauts de dix du modèle adapté reste à 17/32, la comparaison RGB atteint 32/32 et le geste fixe 12/32. En poussée au délai initial, la comparaison RGB n’en réussit que 6 contre 4 avec la démonstration fixe.
 
 Quand on inverse le but sur les 32 scènes, les planificateurs par sauts de cinq ou dix commandes ne changent jamais de direction. La corrélation moyenne entre les scores des 32 gestes avant et après inversion dépasse 0,998. Le test montre une insensibilité au but dans ce protocole. Il ne permet pas de localiser la cause entre la représentation, l’accumulation d’erreur et le critère de sélection.
 
@@ -52,6 +52,35 @@ Sur 16 nouveaux départs de pointage sans obstacle, les contrôleurs de court ho
 ## Le test du détour
 
 Sur 32 paires de scènes, les deux trajectoires de référence aboutissent à moins de 35 mm sans obstacle. Avec la barrière, le trajet direct échoue 32 fois et le détour réussit 32 fois. Les commandes et les poses initiales restent identiques entre les scènes jumelles. Le modèle avec contraste par sauts de cinq préfère le détour 32 fois sur 32 dans les deux cas. En boucle fermée, sur quatre scènes avec obstacle, aucun des cinq réglages du planificateur n’a réussi. Les essais par embranchements comparent en plus 16 trajectoires de 30 pas depuis chaque état initial sur 32 scènes par tâche. Les résultats sont dans docs/results/shortcut.csv et forks.csv.
+
+## Transfert de Paradigm Factory
+
+J’ai adapté le protocole de validation et de refus de paradigm_factory, révision 55b30f7. Le réflexe représente ici un geste entier, sans décision intermédiaire. Les 32 gestes proviennent uniquement de démonstrations réussies. Les sorties du système ne réentraînent pas la bibliothèque. La confiance est l’opposé de la distance quadratique à la démonstration choisie. Le seuil est le plus permissif qui atteint 98,5 % de réussite empirique et 20 % de couverture, avec au moins 50 acceptations sur 128 scènes de calibration. Les ex æquo restent groupés. Le seuil est ensuite gelé.
+
+| Test de dépôt | Réussite sans filtre | Gestes acceptés | Échecs acceptés | Appels de repli | Réussite avec repli |
+|---|---:|---:|---:|---:|---:|
+| Changement latent, distribution habituelle | 96/96 | 95 | 0 | 1 | 96/96 |
+| RGB, distribution habituelle | 96/96 | 96 | 0 | 0 | 96/96 |
+| Changement latent, cible décalée de 0,30 rad | 3/48 | 8 | 6 | 40 | 42/48 |
+| RGB, cible décalée de 0,30 rad | 2/48 | 22 | 20 | 26 | 28/48 |
+
+Le repli est un script qui connaît la géométrie exacte. Il réussit les 144 scènes quand il agit seul. Pour mesurer les deux alternatives, le banc exécute indépendamment le script et le réflexe depuis le même état. Les appels du tableau indiquent le chemin qu’aurait choisi la règle. Les 42 réussites hors distribution du changement latent incluent donc 40 interventions du script. Le filtre refuse plus de gestes que la référence RGB, mais 6 des 8 gestes qu’il accepte échouent. Il ne satisfait pas le niveau de fiabilité requis hors distribution.
+
+Sur les 96 scènes habituelles, le temps médian de sélection hors rendu vaut 3,67 ms pour le changement latent et 0,30 ms pour les pixels. Le calcul de la première commande du script prend 0,86 ms. Ces mesures locales portent sur des calculs différents. Aucun gain de latence de bout en bout n’est démontré. Les données par scène sont dans docs/results/reflex.csv. Le protocole est dans docs/reflex-protocol.md.
+
+## Transfert de s101_sim
+
+J’ai repris la séparation état seul, but seul et combinaison des deux de s101_sim, révision a295ada. Les scènes précédentes montraient déjà le disque de destination dans l’image courante. Le nouveau test masque le disque au départ. La photo du but utilise une pose commune du bras. Les contrôles vérifient que l’image de départ reste identique pour plusieurs buts et réciproquement. Les 36 couples de démonstration et les 25 couples de test utilisent des angles disjoints. Descriptif dans docs/crossed.md.
+
+Le modèle de décision est une régression ridge qui estime uniquement la rotation à exécuter. La prise, la levée, le transfert et la dépose utilisent les mêmes primitives scriptées pour toutes les méthodes. Les angles mesurés sont des cibles de supervision. Les entrées de la régression sont visuelles.
+
+| Entrée | Encodeur FluidWorld gelé | Pixels bruts |
+|---|---:|---:|
+| État seul | 8/25 | 6/25 |
+| But seul | 7/25 | 7/25 |
+| État et but | 17/25 | 23/25 |
+
+La référence à angle exact réussit 25/25. Cinq couples ont un déplacement angulaire nul et exigent quand même le soulèvement. L’erreur angulaire absolue moyenne avec les deux images vaut 0,102 rad pour les représentations apprises et 0,062 rad pour les pixels. Le test confirme l’utilité des deux entrées dans ce cadre restreint. Le prédicteur temporel reste inactif. Détails dans docs/results/crossed.csv.
 
 ## Hypothèse à tester ensuite
 

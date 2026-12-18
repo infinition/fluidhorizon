@@ -105,3 +105,9 @@ Pour revoir les deux essais filmés sur la même scène, lancer séparément les
 ./SO101.command --trace work/change/latent-70002.npz
 ./SO101.command --trace work/change/change-70002.npz
 ```
+
+Les protocoles [Paradigm Factory](docs/reflex-protocol.md) et [s101_sim](docs/crossed.md) sont adaptés au simulateur MuJoCo. La commande suivante prolonge la dernière consigne durant au plus 20 pas pour laisser le critère de stabilité aboutir.
+
+```sh
+./SO101.command --trace work/change/change-70000.npz --hold 20
+```
