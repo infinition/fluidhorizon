@@ -1,0 +1,5 @@
+# Test croisé inspiré de s101_sim
+
+Une scène avec un disque de dépôt toujours visible permet de déduire le but du seul état. Le masquer dans la photo de départ et présenter le même bras de référence dans toutes les photos de but. Conserver un rayon constant de 218 mm. Croiser 6 départs et 6 buts pour les démonstrations, puis 5 départs et 5 buts angulaires disjoints pour le test. Vérifier l’égalité exacte des images à facteur fixé et la variation des commandes avant de mesurer.
+
+Comparer les entrées état seul, but seul et paire état-but. Apprendre par régression ridge la rotation du déplacement à partir des démonstrations réussies uniquement. Les gestes de descente, fermeture, levée et dépôt restent des primitives scriptées partagées. Comparer les pixels et les représentations gelées de l’encodeur. Le planificateur temporel n’intervient pas. Mesurer les dépôts après stabilisation et la précision de l’angle. Rapporter séparément les résultats de la commande de référence. Aucun angle exact dans les entrées de la politique.
