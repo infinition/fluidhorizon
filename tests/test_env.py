@@ -28,3 +28,18 @@ def test_reach():
         assert abs(env.steps * 0.04 - env.data.time) < 1e-8
     finally:
         env.close()
+
+
+def test_barrier_changes_feasibility():
+    from fluidhorizon.shortcut import collect
+
+    cases = []
+    for task in ("reach", "detour"):
+        env = Arm(task)
+        try:
+            cases.append(collect(env, 60000))
+        finally:
+            env.close()
+    assert np.array_equal(cases[0][1], cases[1][1])
+    assert max(cases[0][2]) < 35
+    assert cases[1][2][0] > 35 > cases[1][2][1]

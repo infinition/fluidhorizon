@@ -34,7 +34,7 @@ def reference(env, seed):
     return np.array(result)
 
 
-def play(env, seed, label, actions, speed, once):
+def play(env, seed, label, actions, speed, once, factory=None):
     from threading import Event
 
     import mujoco.viewer as viewer
@@ -50,7 +50,9 @@ def play(env, seed, label, actions, speed, once):
             paused.set()
             single.set()
 
-    env.reset(seed=seed)
+    obs, _ = env.reset(seed=seed)
+    policy = factory() if factory else None
+    finished = False
     print(tr("viewer"))
     with viewer.launch_passive(
         env.model, env.data, key_callback=key, show_left_ui=False, show_right_ui=False
@@ -63,20 +65,25 @@ def play(env, seed, label, actions, speed, once):
         i = 0
         while v.is_running():
             start = time.monotonic()
-            if rewind.is_set() or i == len(actions):
-                if once and i == len(actions):
+            if rewind.is_set() or finished:
+                if once and finished:
                     break
                 with v.lock():
-                    env.reset(seed=seed)
+                    obs, _ = env.reset(seed=seed)
+                policy = factory() if factory else None
+                finished = False
                 rewind.clear()
                 i = 0
             if not paused.is_set() or single.is_set():
                 single.clear()
+                if policy and i % 5 == 0:
+                    actions[i : i + 5] = policy(obs)
                 with v.lock():
-                    _, _, _, _, info = env.step(actions[i])
+                    obs, _, done, _, info = env.step(actions[i])
+                finished = done or i + 1 == len(actions)
                 i += 1
                 status = f"{tr('step')} {i}/{len(actions)}    {tr('distance')} {info['distance'] * 1000:.0f} mm"
-                if i == len(actions):
+                if finished:
                     status += "    " + tr("success" if info["success"] else "failure")
                 v.set_texts(
                     (
@@ -87,7 +94,7 @@ def play(env, seed, label, actions, speed, once):
                     )
                 )
             v.sync()
-            delay = 0.04 / speed if i != len(actions) else (0.04 if once else 1.2)
+            delay = 0.04 / speed if not finished else (0.04 if once else 1.2)
             time.sleep(max(0, delay - (time.monotonic() - start)))
 
 
@@ -165,12 +172,33 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--task", choices=Arm.tasks + Cube.tasks, default="place")
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--trace", type=Path)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--trace", type=Path)
+    group.add_argument("--live", type=Path)
+    p.add_argument(
+        "--mode",
+        default="short",
+        choices=["short", "flat", "fixed", "split", "adaptive", "randomsplit"],
+    )
     p.add_argument("--video", type=Path)
     p.add_argument("--speed", type=float, default=1.0)
     p.add_argument("--once", action="store_true")
     args = p.parse_args()
     task, seed, label = args.task, args.seed, tr("scripted")
+    factory = None
+    if args.live:
+        from .control import CEM
+        from .train import load
+
+        if args.video:
+            raise ValueError(args.video)
+        model, meta = load(args.live)
+        label = f"{meta['kind']} / {args.mode}"
+        actions = np.zeros((180 if task in Cube.tasks else 60, 6), dtype="f")
+
+        def factory():
+            return CEM(model, args.mode, rounds=2, seed=seed)
+
     if args.trace:
         with np.load(args.trace) as f:
             task, seed, label, actions = (
@@ -182,12 +210,18 @@ def main():
     label = strings.get(label, label)
     env = scene(task, 768 if args.video else 64, 200)
     try:
-        if not args.trace:
+        if not args.video and not args.live:
+            # Interactive viewer renders directly. Avoid a second OpenGL context.
+            def placeholder(*_):
+                return np.empty((64, 64, 3), dtype=np.uint8)
+
+            env.render = placeholder
+        if not args.trace and not args.live:
             actions = reference(env, seed)
         if args.video:
             video(env, seed, label, actions, args.video, args.speed)
         else:
-            play(env, seed, label, actions, args.speed, args.once)
+            play(env, seed, label, actions, args.speed, args.once, factory)
     finally:
         env.close()
 
