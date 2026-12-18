@@ -55,12 +55,15 @@ class Arm(gym.Env):
     metadata = {"render_modes": ["rgb_array"], "render_fps": 25}
     render_mode = "rgb_array"
 
+    scene = SCENE
+    tasks = ("reach", "relay", "detour")
+
     def __init__(self, task="reach", limit=100, size=64):
-        if task not in ("reach", "relay", "detour"):
+        if task not in self.tasks:
             raise ValueError(task)
         self.task, self.limit, self.size = task, limit, size
         self.model = mj.MjModel.from_xml_string(
-            SCENE.format(
+            self.scene.format(
                 model=MODEL,
                 modeldir=MODEL.parent / "assets",
                 wall=WALL if task == "detour" else "",
@@ -139,7 +142,7 @@ class Arm(gym.Env):
         self._goal()
         return self.observe()
 
-    def step(self, action):
+    def advance(self, action):
         a = np.asarray(action, dtype=float)
         if a.shape != (6,) or not np.isfinite(a).all():
             raise ValueError(repr(a))
@@ -149,6 +152,9 @@ class Arm(gym.Env):
         mj.mj_step(self.model, self.data, nstep=20)
         mj.mj_forward(self.model, self.data)
         self.steps += 1
+
+    def step(self, action):
+        self.advance(action)
         reward = -self.distance
         self.dwell = self.dwell + 1 if self.distance < 0.035 else 0
         if self.dwell == 3:

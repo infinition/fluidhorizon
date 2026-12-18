@@ -1,1 +1,20 @@
-{"collect":"Transitions collectées {n}","train":"Mise à jour {n}","viewer":"Ferme la fenêtre pour arrêter. Utilise la souris pour déplacer la caméra."}
+{
+  "collect": "Transitions collectées {n}",
+  "train": "Mise à jour {n}",
+  "viewer": "Ferme la fenêtre pour arrêter. Utilise la souris pour déplacer la caméra.",
+  "place": "Dépôt",
+  "push": "Poussée",
+  "reach": "Pointage",
+  "detour": "Obstacle",
+  "relay": "Relais",
+  "scripted": "Contrôleur scripté",
+  "distance": "Distance",
+  "step": "Pas",
+  "success": "Réussite",
+  "failure": "Échec",
+  "keys": "Espace  Pause     R  Rejouer     Droite  Pas suivant",
+  "height": "Hauteur",
+  "goal": "Cible",
+  "camera": "Caméra",
+  "commands": "Commandes"
+}

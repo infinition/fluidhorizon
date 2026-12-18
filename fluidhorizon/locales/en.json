@@ -1,1 +1,20 @@
-{"collect":"Collected {n} transitions","train":"Update {n}","viewer":"Close the window to stop. Use the mouse to move the camera."}
+{
+  "collect": "Collected {n} transitions",
+  "train": "Update {n}",
+  "viewer": "Close the window to stop. Use the mouse to move the camera.",
+  "place": "Pick and place",
+  "push": "Push",
+  "reach": "Reach",
+  "detour": "Detour",
+  "relay": "Relay",
+  "scripted": "Scripted controller",
+  "distance": "Distance",
+  "step": "Step",
+  "success": "Success",
+  "failure": "Failure",
+  "keys": "Space  Pause     R  Replay     Right  Next step",
+  "height": "Height",
+  "goal": "Goal",
+  "camera": "Camera",
+  "commands": "Commands"
+}
