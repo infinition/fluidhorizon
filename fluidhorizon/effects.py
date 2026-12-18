@@ -137,13 +137,21 @@ def generate(env, starts, arms, patterns, path):
             mj.mj_copyData(env.data, env.model, init)
             env.steps = 0
             a = env.tape(carry, empty, patterns[i, j])
-            if path.name=="delay":
+            if path.name == "delay":
                 # Empty sweep at clearance, with the jaw open throughout.
-                q=np.zeros(6)
-                visit=q.copy()
-                visit[0]=(-1)**(i//2)*(.48+.08*(i%3))
-                loop=np.diff(np.concatenate([q[None],blend(q,visit,66),blend(visit,q,66)]),axis=0)/SCALE
-                a=np.concatenate((loop,a) if i%2 else (a,loop)).astype("f")
+                q = np.zeros(6)
+                visit = q.copy()
+                visit[0] = (-1) ** (i // 2) * (0.48 + 0.08 * (i % 3))
+                loop = (
+                    np.diff(
+                        np.concatenate(
+                            [q[None], blend(q, visit, 66), blend(visit, q, 66)]
+                        ),
+                        axis=0,
+                    )
+                    / SCALE
+                )
+                a = np.concatenate((loop, a) if i % 2 else (a, loop)).astype("f")
             frame, pos, ok, q = env.execute(a)
             results.append((frame, pos, ok, q, a))
         y, p, ok, q, actions = zip(*results)
@@ -196,7 +204,11 @@ def main():
             ]
             patterns = np.array([[3] * len(arms), [4] * len(arms), [0] * len(arms)])
         else:
-            starts = np.random.default_rng(93172).uniform(-0.36, 0.36, 48) if args.part=="test" else np.random.default_rng(18509).uniform(-.36,.36,32)
+            starts = (
+                np.random.default_rng(93172).uniform(-0.36, 0.36, 48)
+                if args.part == "test"
+                else np.random.default_rng(18509).uniform(-0.36, 0.36, 32)
+            )
             arms = [
                 (u, -u) for u in [-0.84, -0.63, -0.42, -0.21, 0, 0.21, 0.42, 0.63, 0.84]
             ]
