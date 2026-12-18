@@ -1,0 +1,92 @@
+"""One file per episode. Never splice trajectories across resets."""
+
+import argparse
+import os
+import numpy as np
+from .env import Arm, ROOT, SCALE, pose
+from .i18n import tr
+
+DATA = ROOT / "work/data"
+
+
+def waypoint(env, step):
+    q = env.goals[env.stage].copy()
+    if env.task == "detour" and step < 35:
+        q[1:4] = [-0.6, 0.6, -0.26]
+        if step < 12:
+            q[0] = env.data.ctrl[0]
+    return np.clip((q - env.data.ctrl) / SCALE, -1, 1)
+
+
+def collect(count, offset=0):
+    DATA.mkdir(parents=True, exist_ok=True)
+    envs = {k: Arm(k, limit=64) for k in ("reach", "detour")}
+    total = 0
+    try:
+        for i in range(offset, offset + count):
+            path = DATA / f"{i:06}.npz"
+            if path.exists():
+                with np.load(path) as old:
+                    total += len(old["a"])
+                continue
+            rng = np.random.default_rng(i + 200000)
+            env = envs["detour" if i % 3 == 0 else "reach"]
+            obs, info = env.reset(seed=i)
+            frames, states, contacts, actions, ctrl = (
+                [obs["rgb"]],
+                [info["state"]],
+                [info["contact"]],
+                [],
+                [env.data.ctrl.copy()],
+            )
+            mode = i % 5
+            for t in range(env.limit):
+                if mode == 0:
+                    if t % 6 == 0:
+                        action = rng.uniform(-1, 1, 6)
+                    a = action
+                elif mode < 4 and t < 38:
+                    if t % 13 == 0:
+                        ref = pose(rng)
+                        ref[3] = rng.uniform(-0.35, 1.1)
+                    a = (ref - env.data.ctrl) / SCALE
+                else:
+                    a = waypoint(env, t if mode == 4 else t - 38)
+                a = (a + rng.normal(0, 0.15, 6)).clip(-1, 1).astype("f")
+                obs, _, done, stop, info = env.step(a)
+                actions.append(a)
+                ctrl.append(env.data.ctrl.copy())
+                frames.append(obs["rgb"])
+                states.append(info["state"])
+                contacts.append(info["contact"])
+                if done or stop:
+                    break
+            tmp = path.with_suffix(".tmp")
+            with tmp.open("wb") as f:
+                np.savez(
+                    f,
+                    rgb=frames,
+                    a=actions,
+                    state=states,
+                    contact=contacts,
+                    ctrl=ctrl,
+                    task=env.task,
+                    seed=i,
+                    success=done,
+                )
+            os.replace(tmp, path)
+            total += len(actions)
+            if i % 50 == 0:
+                print(tr("collect", total), flush=True)
+        print(tr("collect", total))
+    finally:
+        for env in envs.values():
+            env.close()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--count", type=int, default=1080)
+    p.add_argument("--offset", type=int, default=0)
+    args = p.parse_args()
+    collect(args.count, args.offset)
