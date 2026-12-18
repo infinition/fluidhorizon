@@ -19,5 +19,7 @@
   "commands": "Commandes",
   "pde / short": "FluidWorld adapté",
   "kNN / nearest": "Démonstration voisine",
-  "kNN / fixed": "Geste fixe"
+  "kNN / fixed": "Geste fixe",
+  "cube-pde / macro10": "Choix parmi 32 gestes",
+  "cube-pde / change": "Écart latent + imitation"
 }

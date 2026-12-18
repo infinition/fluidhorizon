@@ -19,5 +19,7 @@
   "commands": "Commands",
   "pde / short": "Adapted FluidWorld",
   "kNN / nearest": "Nearest demonstration",
-  "kNN / fixed": "Fixed motion"
+  "kNN / fixed": "Fixed motion",
+  "cube-pde / macro10": "Choice of 32 motions",
+  "cube-pde / change": "Latent change + imitation"
 }
