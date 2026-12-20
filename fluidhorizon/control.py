@@ -50,6 +50,7 @@ class CEM:
         m = self.model
         if self.mode in ("flat", "short"):
             return mse(m.rollout(z, a)[:, -1], g), None
+        masks = []
         s = m.coarse(z)
         subgoal = m.macro(s, a[:, :5])
         for chunk in a.split(10, dim=1):
@@ -69,7 +70,9 @@ class CEM:
                 defect = torch.rand(self.n, generator=self.split_rng).to(self.device)
             idx = defect.topk(self.n // 2).indices
             mask = torch.zeros_like(defect).scatter_(0, idx, 1.0)
+            masks.append(mask)
             s = torch.where(mask[:, None, None, None].bool(), composed, direct)
+        self.masks = masks
         return mse(s, m.coarse(g)), subgoal
 
     @torch.no_grad()
@@ -94,6 +97,8 @@ class CEM:
             mean, std = elite.mean(0), elite.std(0).clamp_min(0.12)
         if goals is None:
             return mean[0].cpu().numpy()
+        if self.masks:
+            self.splits.append(torch.stack(self.masks, 1)[idx].mean(0).cpu().tolist())
         # Refine the first chunk against a high-level subgoal, then replan.
         goal = goals[idx].mean(0, keepdim=True)
         local = (
@@ -183,6 +188,7 @@ def main():
                             np.savez(
                                 args.out / (name + ".npz"),
                                 a=a,
+                                splits=np.array(policy.splits),
                                 task=task,
                                 seed=seed,
                                 label=f"{meta['kind']} / {mode}",

@@ -13,7 +13,9 @@ def test_signatures():
     np.testing.assert_allclose(
         third(ab), third(np.repeat(ab / 3, 3, axis=0)), atol=1e-11
     )
-    np.testing.assert_allclose(third(ab), -third(-ab[::-1]).transpose(2, 1, 0), atol=1e-11)
+    np.testing.assert_allclose(
+        third(ab), -third(-ab[::-1]).transpose(2, 1, 0), atol=1e-11
+    )
 
 
 def test_ties():
@@ -37,6 +39,7 @@ def test_collision():
 
 def test_rank_and_pairs():
     import torch
+
     from fluidhorizon.diagnostic import effective_rank, sensitivity
 
     assert effective_rank(torch.zeros(8, 3)) == 0

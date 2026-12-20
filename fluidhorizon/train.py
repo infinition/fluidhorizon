@@ -67,7 +67,7 @@ def train(args, data, kind):
             with torch.no_grad():
                 for tgt, src in zip(teacher.parameters(), model.enc.parameters()):
                     tgt.lerp_(src, 0.01)
-        if i == 1 or i % 50 == 0 or i == args.steps:
+        if i == 1 or i % 10 == 0 or i == args.steps:
             value = loss.item()
             if not np.isfinite(value):
                 raise FloatingPointError(value)
@@ -79,7 +79,9 @@ def train(args, data, kind):
                 flush=True,
             )
     meta.update(loss=value, seconds=perf_counter() - start)
-    torch.save(dict(meta=meta, weights=model.state_dict()), name.with_suffix(".pt"))
+    temp = name.with_suffix(".partial")
+    torch.save(dict(meta=meta, weights=model.state_dict()), temp)
+    temp.replace(name.with_suffix(".pt"))
 
 
 def load(path, device="mps"):
