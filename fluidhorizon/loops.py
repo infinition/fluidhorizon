@@ -1,9 +1,11 @@
 """Paired transfers with false closures at clearance."""
 
 import argparse
+
 import mujoco as mj
 import numpy as np
-from .effects import Bench, OUT, blend
+
+from .effects import OUT, Bench, blend
 from .env import SCALE
 
 

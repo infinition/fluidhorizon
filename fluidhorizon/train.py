@@ -57,7 +57,9 @@ def train(args, data, kind):
     for i in range(1, args.steps + 1):
         rgb, a, _ = sample(data, rng, args.batch, args.horizon)
         opt.zero_grad(set_to_none=True)
-        loss = model.loss(rgb.to(device), a.to(device), teacher, args.motion)
+        loss = model.loss(
+            rgb.to(device), a.to(device), teacher, args.motion, args.anchor
+        )
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -91,6 +93,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--models", nargs="+", choices=VARIANTS, default=list(VARIANTS))
     p.add_argument("--episodes", type=int, default=1080)
+    p.add_argument("--anchor", type=float, default=0.0)
     p.add_argument("--motion", type=float, default=0.0)
     p.add_argument("--offset", type=int, default=0)
     p.add_argument("--init")

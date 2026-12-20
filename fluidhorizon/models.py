@@ -166,7 +166,7 @@ class World(nn.Module):
         k = embed(commands.flatten(1))[:, :, None, None].expand(-1, -1, 2, 2)
         return s + self.jump(torch.cat((s, k), 1).movedim(1, -1)).movedim(-1, 1)
 
-    def loss(self, rgb, a, teacher=None, motion=0.0):
+    def loss(self, rgb, a, teacher=None, motion=0.0, anchor=0.0):
         b, t = a.shape[:2]
         frames = rgb.flatten(0, 1)
         z, h = self.enc(frames)
@@ -213,4 +213,20 @@ class World(nn.Module):
             if t == 10:
                 aux = aux + match(direct - self.coarse(z[:, 0]), self.coarse(y))
             main = main + motion * aux / (2 + int(t == 10))
+        if anchor:
+            # Patchwise context target. No masks or simulator labels.
+            small = F.avg_pool2d(frames.float() / 255, 4)
+            ref = F.pixel_unshuffle(small, 4).unflatten(0, (b, t + 1))
+            mean = ref.mean((0, 1), keepdim=True)
+            scale = ((ref - mean).square().mean((0, 1), keepdim=True) + 0.0025).sqrt()
+            ref = ((ref - mean) / scale).clamp(-4, 4)
+            main = (
+                main
+                + anchor
+                * (
+                    F.mse_loss(z[:, :, :48], ref)
+                    + F.mse_loss(pred[:, :, :48], ref[:, 1:])
+                )
+                * 0.5
+            )
         return main + 0.12 * deep + 0.25 * inv + 0.5 * coarse + 0.1 * reg
