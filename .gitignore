@@ -1,10 +1,35 @@
+# Local experiments, training data, downloaded assets and checkpoints
+/work/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.partial
+*.log
+
+# Python
 .venv/
-work/
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .ruff_cache/
-.DS_Store
+.mypy_cache/
 *.egg-info/
+.coverage
+htmlcov/
+
+# SwiftPM, Xcode and distribution
 .build/
-dist/
 .swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+/dist/
+*.dmg
+*.app/
+
+# Local settings and Finder
+.env
+.env.*
+!.env.example
+.DS_Store

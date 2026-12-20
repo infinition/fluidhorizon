@@ -25,6 +25,19 @@ This Python research harness runs MuJoCo on the CPU and PyTorch on Apple MPS. Si
 
 ![Scripted physical grasp](docs/screenshots/place.png)
 
+### Project map
+
+| Location | Contents |
+| --- | --- |
+| [Sources/FluidHorizon](Sources/FluidHorizon) and [locales](locales) | Native macOS app and translations |
+| [fluidhorizon](fluidhorizon) | MuJoCo simulation, learning and evaluation |
+| [docs](docs) | [Pilot report](docs/pilot.md), [results](docs/results), [3D replays](docs/replays) and [videos](docs/videos) |
+| [scripts](scripts) and [tests](tests) | Setup, builds, experiments and checks |
+| `work/` | Local datasets, weights, robot assets and runs, excluded from Git |
+| `dist/` | Local app, installers, archives and checksums, excluded from Git |
+
+For a fresh checkout, place the repository in `~/Coding/FluidHorizon`. Use the setup commands below. Run `.venv/bin/python -m fluidhorizon.collect` before training in the Lab. Offline replays work without collecting data.
+
 ### Installation and source build
 
 On Apple Silicon, install uv and optionally FFmpeg for video. Run these commands in the repository. The Python sources run directly in the locked environment.
@@ -64,6 +77,25 @@ SwiftUI gère le tableau de bord. SceneKit affiche les positions enregistrées d
 Le laboratoire simule un SO-101 follower sans connexion au bras réel. Le scénario de pointage utilise un repère rouge sans collision. Les tâches push et place utilisent un cube libre soumis aux contacts et à la gravité. Le cercle vert matérialise la zone de dépôt.
 
 ![Pointage](docs/screenshots/reach.png)
+
+### Où trouver les fichiers
+
+Le projet se trouve dans `~/Coding/FluidHorizon`. Pour ouvrir le tableau de bord déjà installé, lance FluidHorizon depuis Applications. Le raccourci [Voir-SO101.command](scripts/Voir-SO101.command) ouvre la prise enregistrée dans MuJoCo si elle est disponible, sinon il ouvre le tableau de bord.
+
+| Dossier | Contenu |
+| --- | --- |
+| [Sources/FluidHorizon](Sources/FluidHorizon) et [locales](locales) | Application macOS et traductions |
+| [fluidhorizon](fluidhorizon) | Simulateur, entraînement et évaluation |
+| [docs](docs) | [Rapport](docs/pilot.md), [résultats](docs/results), [relectures 3D](docs/replays) et [captures](docs/screenshots) |
+| [scripts](scripts) et [tests](tests) | Installation, compilation, expériences et vérifications |
+| `work/` | Données, modèles entraînés et essais locaux, hors Git |
+| `dist/` | Application, installateurs, archives et sommes de contrôle, hors Git |
+
+Les modèles et essais personnels restent dans `work/`. Sauvegarde ce dossier séparément pour les conserver sur un autre Mac. Sur une installation neuve, exécute `.venv/bin/python -m fluidhorizon.collect` après la configuration Python et avant le premier entraînement.
+
+### Démonstrations vidéo
+
+[Avant et après](docs/videos/FluidWorld-avant-apres.mp4) · [Pointage](docs/videos/FluidWorld-pointage.mp4) · [Commande directe](docs/videos/FluidWorld-essai-direct.mp4) · [Sélection du geste](docs/videos/FluidWorld-selection.mp4) · [Dépôt](docs/videos/SO101-depot.mp4) · [Imitation](docs/videos/SO101-imitation.mp4)
 
 ### Installation depuis les sources
 
