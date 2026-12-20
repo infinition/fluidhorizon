@@ -1,5 +1,7 @@
 """Find a scalar, visually identifiable effect of an ordered command path."""
 
+from itertools import permutations
+
 import numpy as np
 import torch
 from scipy.linalg import eigh
@@ -23,9 +25,36 @@ def compose(left, right):
     return x + y, u + v + 0.5 * (cross - cross.T)
 
 
+DISTINCT = tuple(np.array(list(permutations(range(6), 3))).T)
+
+
+def third(a):
+    """Integrate X_i dX_j (X_end - X)_k exactly on linear segments."""
+    mid = a.cumsum(0) - 0.5 * a
+    after = a.sum(0) - mid
+
+    def products(x, y, z):
+        return ((x[:, :, None] * y[:, None, :]).reshape(len(x), 36).T @ z).reshape(
+            6, 6, 6
+        )
+
+    return products(mid, a, after) - products(a, a, a) / 12
+
+
 def sketch(tape, kind):
     a = tape.astype(float) * SCALE
     d, area = signature(a)
+    if kind == "third":
+        return np.round(np.r_[d, area[np.triu_indices(6, 1)], third(a)[DISTINCT]], 6)
+    if kind == "rule":
+        # Hand-coded controller knowledge. A closure after lowering the
+        # wrist toggles carrying. This does not read simulator contacts.
+        q = a.cumsum(0)
+        down = np.abs(q[:, 3]) > 0.20
+        grip = q[:, 5] < -0.15
+        changes = np.diff(grip.astype(int), prepend=0)
+        state = np.cumsum(changes * down)
+        return np.array([a[:, 0] @ state])
     if kind == "area":
         return np.round(np.r_[d, area[np.triu_indices(6, 1)]], 6)
     if kind == "sum":
@@ -131,6 +160,12 @@ class Transport:
         # Discard numerically constant or collinear command directions.
         u, s, vh = np.linalg.svd(a, full_matrices=False)
         keep = s > s.max() * 0.001
+        if not keep.any():
+            # No variation in this descriptor. All candidates tie.
+            self.effect = np.zeros(a.shape[1])
+            self.readout = np.zeros(features.shape[1])
+            self.scale, self.agreement = 1., 0.
+            return
         u = u[:, keep]
         beta = vh[keep].T / s[keep]
         strength = 0.001 * np.trace(k) / len(k)

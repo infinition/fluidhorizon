@@ -13,15 +13,23 @@ VIEWS = ("fluid", "stem", "random", "rgb", "red", "residual", "blur")
 OFFSETS = np.array([-0.84, -0.63, -0.42, -0.21, 0.21, 0.42, 0.63, 0.84])
 
 
+def offsets(dataset):
+    return (
+        np.array([-0.72, -0.48, -0.24, 0.24, 0.48, 0.72])
+        if dataset == "decoy"
+        else OFFSETS
+    )
+
+
 def read_cases(dataset):
-    n = {"test": 48, "delay": 32}[dataset]
+    n = {"test": 48, "delay": 32, "decoy": 32}[dataset]
     env = Bench()
     cases = []
     rng = np.random.default_rng(5500)
     try:
         for i in range(n):
             with np.load(OUT / dataset / f"{i:04d}.npz") as r:
-                goal = r["start"] + OFFSETS
+                goal = r["start"] + offsets(dataset)
                 idx = rng.permutation(len(r["y"]))
                 moves = tapes(r)
                 assert np.ptp(r["arm"], axis=0).max() < 1e-5
@@ -51,9 +59,11 @@ def score(case):
 
 
 def evaluate(dataset):
-    x, y, a = training(OUT / "train")
+    x, y, a = training(OUT / ("learn" if dataset == "decoy" else "train"))
     cases = read_cases(dataset)
-    start = np.repeat(np.stack([c["start"] for c in cases]), len(OFFSETS), axis=0)
+    start = np.repeat(
+        np.stack([c["start"] for c in cases]), len(offsets(dataset)), axis=0
+    )
     goal = np.concatenate([c["goal"] for c in cases])
     outcomes = [score(c) for c in cases]
     print(dataset, "feasible", np.mean([s.any(1) for s, _ in outcomes]), flush=True)
@@ -62,9 +72,9 @@ def evaluate(dataset):
         vision = Vision(mode)
         train = vision.features((x, y), True)
         encoded = vision.features((start, goal), False).reshape(
-            len(cases), len(OFFSETS), -1
+            len(cases), len(offsets(dataset)), -1
         )
-        for method in METHODS:
+        for method in METHODS + ("third", "rule") if dataset == "decoy" else METHODS:
             model = Transport(train, a, method)
             rows = []
             for i, (query, case, (ok, dist)) in enumerate(
@@ -72,7 +82,7 @@ def evaluate(dataset):
             ):
                 costs = model.cost(query, case["moves"])
                 choices = costs.argmin(1)
-                for j, u in enumerate(OFFSETS):
+                for j, u in enumerate(offsets(dataset)):
                     k = choices[j]
                     rows.append(
                         dict(
@@ -106,5 +116,5 @@ def evaluate(dataset):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("dataset", choices=["test", "delay"])
+    p.add_argument("dataset", choices=["test", "delay", "decoy"])
     evaluate(p.parse_args().dataset)
