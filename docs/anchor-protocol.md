@@ -1,0 +1,5 @@
+# Conservation du contexte visuel
+
+Hypothèse exploratoire fixée avant entraînement. Le contraste de mouvement seul peut favoriser le bras au détriment de la cible. Régresser directement dans les 48 premiers canaux de chaque cellule une image RGB locale réduite et standardisée sur le lot par position. Cette perte auxiliaire, appliquée aussi aux prédictions futures, change le caractère purement latent du modèle. Elle ne reçoit ni les positions ni les masques de la cible. Pondération 0,15, contraste 0,2. Comparaison avec motion-pde, graines 17, 29 et 43. Même entraînement de 500 mises à jour de 16 épisodes sur 10 pas.
+
+Mesurer séparément la sonde MLP à 10 pas sur la pince et la cible, la fraction de bonnes actions préférées aux actions permutées, le rang effectif centré du lot de validation et la réponse à un changement de but visuel à pose fixe. L’objectif est de réduire l’erreur cible sans augmenter celle de la pince. La validation a déjà servi à concevoir la perte. Confirmer tout résultat positif sur des scènes indépendantes. Le rang seul est insuffisant.
