@@ -1,0 +1,3 @@
+SO-101 meshes by TheRobotStudio and contributors, SO-ARM100.
+https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101
+Meshes converted by MuJoCo to centered triangle buffers with recalculated normals and new materials for SceneKit. See SO101-LICENSE.txt.

@@ -206,6 +206,32 @@ def stats():
                     error=np.mean([float(r["mm"]) for r in selected]),
                 )
             )
+    for source in ("control", "reflex", "change"):
+        with (RESULTS / f"{source}.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        for suite in {
+            "control": ["confirm"],
+            "reflex": ["test", "shift"],
+            "change": ["change"],
+        }[source]:
+            selected = [
+                r for r in rows if r.get("suite", r.get("split", "change")) == suite
+            ]
+            for method in dict.fromkeys(r.get("model", r["mode"]) for r in selected):
+                group = [r for r in selected if r.get("model", r["mode"]) == method]
+                out.append(
+                    dict(
+                        suite=source + "." + suite,
+                        view="all",
+                        method=method,
+                        wins=sum(
+                            r["success" if source != "reflex" else "held"] == "True"
+                            for r in group
+                        ),
+                        total=len(group),
+                        error=sum(r.get("accepted") == "False" for r in group),
+                    )
+                )
     write(DASH / "scores.json", out)
     write(
         DASH / "diagnostic.json", json.loads((RESULTS / "diagnostic.json").read_text())
