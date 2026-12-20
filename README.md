@@ -6,7 +6,7 @@ Visual planning and manipulation on a simulated SO-101 follower
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/macOS-arm64-black)
-![Language](https://img.shields.io/badge/Python-3.12-green)
+![Language](https://img.shields.io/badge/Swift%20%2B%20Python-3.12-green)
 [![CI](https://img.shields.io/badge/CI-local-lightgrey)](.github/workflows/ci.yml)
 ![Release](https://img.shields.io/badge/release-research_preview-lightgrey)
 
@@ -14,6 +14,12 @@ Visual planning and manipulation on a simulated SO-101 follower
 </div>
 
 ## English
+
+![Native viewer](docs/screenshots/simulation.png)
+
+FluidHorizon for Apple Silicon requires macOS 14 or newer. Copy the app to Applications. The ad-hoc build contains six offline replays with recorded MuJoCo transforms. For a trusted build blocked by quarantine, run `xattr -cr /Applications/FluidHorizon.app`. No camera, microphone or accessibility permissions are needed.
+
+Open Simulation and press Space. Drag to orbit. Compare the observed tip path with a conditional prediction over the next ten recorded commands. The Lab calls Python from `~/Coding/FluidHorizon/.venv`. Keep your models and datasets in that project's work directory. SwiftUI handles controls, SceneKit draws the robot, and the dashboard exporter fits the position readout on training data only. Run `bash scripts/build_app.sh --install --dmg` after setting up the environment and robot assets below. The package includes converted SO-101 meshes under their [original license](docs/SO101-LICENSE.txt).
 
 This Python research harness runs MuJoCo on the CPU and PyTorch on Apple MPS. Simulation only. The package has no motor driver or serial connection. Results and limitations are in [the pilot report](docs/pilot.md).
 
@@ -46,6 +52,14 @@ Independent project. No affiliation with or endorsement by TheRobotStudio, Huggi
 
 <a id="francais"></a>
 ## Français
+
+![Comparaisons](docs/screenshots/planning.png)
+
+[Guide de prise en main](docs/guide-fr.md) · [Test de la fausse prise](docs/order-protocol.md) · [Perception](docs/anchor-protocol.md)
+
+Sur Mac Apple Silicon avec macOS 14 ou plus récent, copier l’application dans Applications. Pour une version de confiance signée localement et bloquée par la quarantaine, utiliser `xattr -cr /Applications/FluidHorizon.app`. Aucune permission caméra ou accessibilité requise. Après installation des dépendances Python et des fichiers du robot, compiler avec `bash scripts/build_app.sh --install --dmg`. Les maillages convertis sont fournis sous leur licence d’origine.
+
+SwiftUI gère le tableau de bord. SceneKit affiche les positions enregistrées dans MuJoCo. Le module Python dashboard calcule les prévisions. Les six relectures fonctionnent hors ligne. Les nouveaux calculs nécessitent le dossier de travail décrit dans le guide.
 
 Le laboratoire simule un SO-101 follower sans connexion au bras réel. Le scénario de pointage utilise un repère rouge sans collision. Les tâches push et place utilisent un cube libre soumis aux contacts et à la gravité. Le cercle vert matérialise la zone de dépôt.
 
