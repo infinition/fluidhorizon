@@ -7,8 +7,8 @@ Visual planning and manipulation on a simulated SO-101 follower
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/macOS-arm64-black)
 ![Language](https://img.shields.io/badge/Swift%20%2B%20Python-3.12-green)
-[![CI](https://img.shields.io/badge/CI-local-lightgrey)](.github/workflows/ci.yml)
-![Release](https://img.shields.io/badge/release-research_preview-lightgrey)
+[![CI](https://github.com/infinition/fluidhorizon/actions/workflows/ci.yml/badge.svg)](https://github.com/infinition/fluidhorizon/actions/workflows/ci.yml)
+[![Release](https://github.com/infinition/fluidhorizon/actions/workflows/release.yml/badge.svg)](https://github.com/infinition/fluidhorizon/actions/workflows/release.yml)
 
 [English](#english) | [Français](#francais)
 </div>
